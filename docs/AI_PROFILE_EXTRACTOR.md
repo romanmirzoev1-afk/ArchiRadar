@@ -52,3 +52,7 @@ $env:PLAYWRIGHT_BROWSERS_PATH = (Join-Path (Get-Location) '.venv/browsers')
 ```
 
 Этот запуск использует Chromium из локального окружения парсера для одного теста. Результаты контрольной версии приведены в [PROJECT_STATUS.md](../PROJECT_STATUS.md#ai_profile_extractor-01).
+
+## Исследовательский эксперимент
+
+Сравнение с анализом в чате Codex проведено отдельно от версии 0.1. [Методика и результаты](AI_PROFILE_EXTRACTOR_CODEX_EXPERIMENT.md) · [Универсальный промпт](AI_PROFILE_EXTRACTOR_ANALYSIS_PROMPT.md)
