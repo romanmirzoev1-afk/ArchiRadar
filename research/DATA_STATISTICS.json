@@ -1,0 +1,2835 @@
+{
+  "statistics_version": 1,
+  "runtime": {
+    "python": "3.12.14",
+    "pandas": "3.0.1",
+    "openpyxl": "3.1.5"
+  },
+  "totals": {
+    "files": 3,
+    "worksheets": 5,
+    "worksheets_with_data": 3,
+    "hidden_worksheets": 0,
+    "data_rows": 18312,
+    "preview_expected_rows": 18312,
+    "difference": 0,
+    "declared_rows": 20259,
+    "blank_rows_within_bounds": 1944,
+    "header_rows": 3,
+    "nonempty_rows_before_header": 0,
+    "repeated_header_rows": 0,
+    "fill": {
+      "filled_cells": 196211,
+      "blank_cells": 183097,
+      "usable_cells": 196211,
+      "placeholders": 0,
+      "formula_cells": 0,
+      "error_cells": 0
+    },
+    "contact_coverage": {
+      "rows_with_phone": 18172,
+      "rows_with_email": 13635,
+      "rows_with_website": 12062,
+      "rows_with_comparable_domain": 11911,
+      "rows_with_phone_or_email": 18289,
+      "rows_with_no_valid_phone_email_website": 0,
+      "rows_with_all_three_valid_channels": 10314
+    }
+  },
+  "sources_unchanged_sha256": true,
+  "files": [
+    {
+      "source": "project",
+      "file": "База проектные организации РФ..xlsx",
+      "size_bytes": 2398069,
+      "sha256": "50367115964a99045c488067d385c00d6fef37bbefca323602fd0190e26956ef",
+      "filesystem_mtime_utc": "2026-12-01T18:27:02.655481+00:00",
+      "excel_created": "2006-09-28T05:33:49",
+      "excel_modified": "2019-10-22T19:59:49",
+      "excel_epoch": "1899-12-30",
+      "has_creator_metadata": false,
+      "has_last_modified_by_metadata": false,
+      "worksheet_count": 3,
+      "data_rows": 17858,
+      "sheets": [
+        {
+          "sheet": "Лист1",
+          "state": "visible",
+          "declared_rows": 17864,
+          "declared_columns": 21,
+          "nonempty_rows": 17859,
+          "data_rows": 17858,
+          "data_columns": 15,
+          "blank_rows_within_bounds": 5,
+          "blank_rows_after_last_value": 0,
+          "header_row": 5,
+          "nonempty_rows_before_header": 0,
+          "repeated_header_rows": 0,
+          "first_data_row": 7,
+          "last_data_row": 17864,
+          "hidden_row_count": 0,
+          "hidden_column_ranges": [
+            "F:F",
+            "J:J"
+          ],
+          "hyperlink_count": 0,
+          "merged_range_count": 1,
+          "fields": [
+            {
+              "column": "A",
+              "header": "компания",
+              "role": "organization_name",
+              "filled_cells": 17858,
+              "blank_cells": 0,
+              "usable_cells": 17858,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 17858
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 17263
+            },
+            {
+              "column": "B",
+              "header": "телефоны",
+              "role": "phone",
+              "filled_cells": 14360,
+              "blank_cells": 3498,
+              "usable_cells": 14360,
+              "fill_pct": 80.41,
+              "excel_types": {
+                "text": 14360
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 14109
+            },
+            {
+              "column": "C",
+              "header": "мобильные",
+              "role": "mobile",
+              "filled_cells": 6776,
+              "blank_cells": 11082,
+              "usable_cells": 6776,
+              "fill_pct": 37.94,
+              "excel_types": {
+                "text": 6776
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 6698
+            },
+            {
+              "column": "D",
+              "header": "сайт",
+              "role": "website",
+              "filled_cells": 11637,
+              "blank_cells": 6221,
+              "usable_cells": 11637,
+              "fill_pct": 65.16,
+              "excel_types": {
+                "text": 11637
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 11124
+            },
+            {
+              "column": "E",
+              "header": "e-mail",
+              "role": "email",
+              "filled_cells": 13208,
+              "blank_cells": 4650,
+              "usable_cells": 13208,
+              "fill_pct": 73.96,
+              "excel_types": {
+                "text": 13208
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 12853
+            },
+            {
+              "column": "F",
+              "header": "регион",
+              "role": "region",
+              "filled_cells": 17858,
+              "blank_cells": 0,
+              "usable_cells": 17858,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 17858
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 79
+            },
+            {
+              "column": "G",
+              "header": "город",
+              "role": "city",
+              "filled_cells": 17557,
+              "blank_cells": 301,
+              "usable_cells": 17557,
+              "fill_pct": 98.31,
+              "excel_types": {
+                "text": 17557
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 265
+            },
+            {
+              "column": "H",
+              "header": "адрес",
+              "role": "address",
+              "filled_cells": 17250,
+              "blank_cells": 608,
+              "usable_cells": 17250,
+              "fill_pct": 96.6,
+              "excel_types": {
+                "text": 17250
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 13344
+            },
+            {
+              "column": "I",
+              "header": "сферы деятельности",
+              "role": "activity",
+              "filled_cells": 17858,
+              "blank_cells": 0,
+              "usable_cells": 17858,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 17858
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 31
+            },
+            {
+              "column": "J",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 17858,
+              "usable_cells": 0,
+              "fill_pct": 0.0,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            },
+            {
+              "column": "K",
+              "header": "facebook",
+              "role": "social_url",
+              "filled_cells": 899,
+              "blank_cells": 16959,
+              "usable_cells": 899,
+              "fill_pct": 5.03,
+              "excel_types": {
+                "text": 899
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 821
+            },
+            {
+              "column": "L",
+              "header": "instagram",
+              "role": "social_url",
+              "filled_cells": 1220,
+              "blank_cells": 16638,
+              "usable_cells": 1220,
+              "fill_pct": 6.83,
+              "excel_types": {
+                "text": 1220
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 1116
+            },
+            {
+              "column": "M",
+              "header": "vkontakte",
+              "role": "social_url",
+              "filled_cells": 2376,
+              "blank_cells": 15482,
+              "usable_cells": 2376,
+              "fill_pct": 13.3,
+              "excel_types": {
+                "text": 2376
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 2216
+            },
+            {
+              "column": "N",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 17858,
+              "usable_cells": 0,
+              "fill_pct": 0.0,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            },
+            {
+              "column": "O",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 17858,
+              "usable_cells": 0,
+              "fill_pct": 0.0,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            },
+            {
+              "column": "P",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 17858,
+              "usable_cells": 0,
+              "fill_pct": 0.0,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            },
+            {
+              "column": "Q",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 17858,
+              "usable_cells": 0,
+              "fill_pct": 0.0,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            },
+            {
+              "column": "R",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 17858,
+              "usable_cells": 0,
+              "fill_pct": 0.0,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            },
+            {
+              "column": "S",
+              "header": null,
+              "role": "unknown_text",
+              "filled_cells": 17858,
+              "blank_cells": 0,
+              "usable_cells": 17858,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 17858
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 17858
+            },
+            {
+              "column": "T",
+              "header": null,
+              "role": "unknown_text",
+              "filled_cells": 17858,
+              "blank_cells": 0,
+              "usable_cells": 17858,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 17858
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 17858
+            },
+            {
+              "column": "U",
+              "header": null,
+              "role": "unknown_number",
+              "filled_cells": 17858,
+              "blank_cells": 0,
+              "usable_cells": 17858,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "number": 17858
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 16
+            }
+          ],
+          "contacts": {
+            "phone": {
+              "filled_cells": 21136,
+              "unusable_cells": 0,
+              "cells_with_valid": 21136,
+              "cells_without_valid": 0,
+              "cells_with_invalid_fragment": 0,
+              "cells_with_multiple_valid_values": 6276,
+              "valid_fragments": 28970,
+              "invalid_fragments": 0,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 0,
+              "shared_site_fragments": 0,
+              "rows_with_valid": 17724,
+              "distinct_valid_values": 28245,
+              "fragment_formats": {
+                "plus7_formatted": 28397,
+                "prefix_8_formatted": 573
+              }
+            },
+            "email": {
+              "filled_cells": 13208,
+              "unusable_cells": 0,
+              "cells_with_valid": 13208,
+              "cells_without_valid": 0,
+              "cells_with_invalid_fragment": 4,
+              "cells_with_multiple_valid_values": 3565,
+              "valid_fragments": 22389,
+              "invalid_fragments": 14,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 0,
+              "shared_site_fragments": 0,
+              "rows_with_valid": 13208,
+              "distinct_valid_values": 19991,
+              "fragment_formats": {
+                "ascii_domain": 22385,
+                "idn_domain": 4
+              }
+            },
+            "website": {
+              "filled_cells": 11637,
+              "unusable_cells": 0,
+              "cells_with_valid": 11637,
+              "cells_without_valid": 0,
+              "cells_with_invalid_fragment": 0,
+              "cells_with_multiple_valid_values": 583,
+              "valid_fragments": 12364,
+              "invalid_fragments": 0,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 5,
+              "shared_site_fragments": 116,
+              "rows_with_valid": 11637,
+              "distinct_valid_values": 11395,
+              "fragment_formats": {
+                "scheme_missing": 12364
+              }
+            },
+            "social": {
+              "filled_cells": 4495,
+              "unusable_cells": 0,
+              "cells_with_valid": 4495,
+              "cells_without_valid": 0,
+              "cells_with_invalid_fragment": 0,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 4495,
+              "invalid_fragments": 0,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 0,
+              "shared_site_fragments": 4495,
+              "rows_with_valid": 2618,
+              "distinct_valid_values": 2,
+              "fragment_formats": {
+                "https": 2376,
+                "scheme_missing": 2119
+              }
+            },
+            "per_column": {
+              "B": {
+                "filled_cells": 14360,
+                "unusable_cells": 0,
+                "cells_with_valid": 14360,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 4784,
+                "valid_fragments": 20545,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 0,
+                "rows_with_valid": 14360,
+                "distinct_valid_values": 19974,
+                "fragment_formats": {
+                  "plus7_formatted": 19972,
+                  "prefix_8_formatted": 573
+                }
+              },
+              "C": {
+                "filled_cells": 6776,
+                "unusable_cells": 0,
+                "cells_with_valid": 6776,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 1492,
+                "valid_fragments": 8425,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 0,
+                "rows_with_valid": 6776,
+                "distinct_valid_values": 8271,
+                "fragment_formats": {
+                  "plus7_formatted": 8425
+                }
+              },
+              "E": {
+                "filled_cells": 13208,
+                "unusable_cells": 0,
+                "cells_with_valid": 13208,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 4,
+                "cells_with_multiple_valid_values": 3565,
+                "valid_fragments": 22389,
+                "invalid_fragments": 14,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 0,
+                "rows_with_valid": 13208,
+                "distinct_valid_values": 19991,
+                "fragment_formats": {
+                  "ascii_domain": 22385,
+                  "idn_domain": 4
+                }
+              },
+              "D": {
+                "filled_cells": 11637,
+                "unusable_cells": 0,
+                "cells_with_valid": 11637,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 583,
+                "valid_fragments": 12364,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 5,
+                "shared_site_fragments": 116,
+                "rows_with_valid": 11637,
+                "distinct_valid_values": 11395,
+                "fragment_formats": {
+                  "scheme_missing": 12364
+                }
+              },
+              "K": {
+                "filled_cells": 899,
+                "unusable_cells": 0,
+                "cells_with_valid": 899,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 899,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 899,
+                "rows_with_valid": 899,
+                "distinct_valid_values": 1,
+                "fragment_formats": {
+                  "scheme_missing": 899
+                }
+              },
+              "L": {
+                "filled_cells": 1220,
+                "unusable_cells": 0,
+                "cells_with_valid": 1220,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 1220,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 1220,
+                "rows_with_valid": 1220,
+                "distinct_valid_values": 1,
+                "fragment_formats": {
+                  "scheme_missing": 1220
+                }
+              },
+              "M": {
+                "filled_cells": 2376,
+                "unusable_cells": 0,
+                "cells_with_valid": 2376,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 2376,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 2376,
+                "rows_with_valid": 2376,
+                "distinct_valid_values": 1,
+                "fragment_formats": {
+                  "https": 2376
+                }
+              }
+            },
+            "coverage": {
+              "rows_with_phone": 17724,
+              "rows_with_email": 13208,
+              "rows_with_website": 11637,
+              "rows_with_comparable_domain": 11534,
+              "rows_with_phone_or_email": 17836,
+              "rows_with_no_valid_phone_email_website": 0,
+              "rows_with_all_three_valid_channels": 9912
+            }
+          },
+          "geo": {
+            "region": {
+              "usable_rows": 17858,
+              "distinct_cleaned_labels": 79,
+              "rows_by_safe_label": {
+                "Москва": 2330,
+                "Санкт-Петербург": 1454,
+                "Новосибирская область": 1030,
+                "Свердловская область": 824,
+                "Краснодарский край": 585,
+                "Челябинская область": 548,
+                "Республика Татарстан": 541,
+                "Самарская область": 472,
+                "Пермский край": 466,
+                "Красноярский край": 464,
+                "Нижегородская область": 451,
+                "Московская область": 433,
+                "Иркутская область": 430,
+                "Тюменская область": 384,
+                "Омская область": 353,
+                "Кемеровская область": 329,
+                "Ростовская область": 310,
+                "Алтайский край": 289,
+                "Приморский край": 270,
+                "Волгоградская область": 258,
+                "Калининградская область": 238,
+                "Хабаровский край": 236,
+                "Воронежская область": 208,
+                "Саратовская область": 208,
+                "Томская область": 191,
+                "Ярославская область": 181,
+                "Ставропольский край": 174,
+                "Тульская область": 169,
+                "Белгородская область": 162,
+                "Рязанская область": 156,
+                "Кировская область": 151,
+                "Тверская область": 149,
+                "Ивановская область": 141,
+                "Липецкая область": 133,
+                "Оренбургская область": 128,
+                "Архангельская область": 111,
+                "Владимирская область": 111,
+                "Астраханская область": 101,
+                "Республика Бурятия": 101,
+                "Вологодская область": 97,
+                "Пензенская область": 95,
+                "Брянская область": 94,
+                "Калужская область": 93,
+                "Смоленская область": 88,
+                "Костромская область": 85,
+                "Ульяновская область": 83,
+                "Амурская область": 72,
+                "Республика Коми": 67,
+                "Тамбовская область": 65,
+                "Новгородская область": 61,
+                "Республика Карелия": 60,
+                "Орловская область": 58,
+                "Курганская область": 57,
+                "Курская область": 56,
+                "Республика Хакасия": 54,
+                "Псковская область": 46,
+                "Забайкальский край": 44,
+                "Камчатский край": 44,
+                "Республика Дагестан": 44,
+                "Республика Марий Эл": 44,
+                "Республика Мордовия": 44,
+                "Мурманская область": 41,
+                "Республика Алтай": 28,
+                "Ленинградская область": 21,
+                "Кабардино-Балкарская Республика": 15,
+                "Магаданская область": 6,
+                "Республика Калмыкия": 2,
+                "Республика Тыва": 1
+              },
+              "other_rows": 1023,
+              "address_markers_in_labels": 0
+            },
+            "city": {
+              "usable_rows": 17557,
+              "distinct_cleaned_labels": 265,
+              "rows_by_safe_label": {
+                "Москва": 2267,
+                "Санкт-Петербург": 1443,
+                "Новосибирск": 979,
+                "Екатеринбург": 721,
+                "Пермь": 445,
+                "Красноярск": 432,
+                "Челябинск": 410,
+                "Казань": 402,
+                "Нижний Новгород": 389,
+                "Иркутск": 364,
+                "Тюмень": 362,
+                "Омск": 352,
+                "Самара": 338,
+                "Краснодар": 330,
+                "Уфа": 320,
+                "Ростов-на-Дону": 248,
+                "Барнаул": 242,
+                "Калининград": 223,
+                "Владивосток": 215,
+                "Хабаровск": 211,
+                "Волгоград": 209,
+                "Воронеж": 207,
+                "Кемерово": 204,
+                "Томск": 187,
+                "Саратов": 178,
+                "Ярославль": 161,
+                "Тула": 154,
+                "Рязань": 152,
+                "Киров": 148,
+                "Тверь": 146,
+                "Иваново": 140,
+                "Ижевск": 136,
+                "Белгород": 134,
+                "Липецк": 128,
+                "Сочи": 114,
+                "Оренбург": 109,
+                "Тольятти": 109,
+                "Ставрополь": 106,
+                "Новокузнецк": 100,
+                "Астрахань": 98,
+                "Владимир": 94,
+                "Пенза": 92,
+                "Чебоксары": 92,
+                "Набережные Челны": 91,
+                "Архангельск": 90,
+                "Брянск": 89,
+                "Смоленск": 88,
+                "Кострома": 85,
+                "Ульяновск": 81,
+                "Калуга": 77,
+                "Вологда": 74,
+                "Сургут": 67,
+                "Тамбов": 65,
+                "Орел": 58,
+                "Курск": 56,
+                "Новороссийск": 55,
+                "Мытищи": 45,
+                "Йошкар-Ола": 42,
+                "Саранск": 42,
+                "Волжский": 41,
+                "Мурманск": 37,
+                "Стерлитамак": 36,
+                "Подольск": 35,
+                "Одинцово": 33,
+                "Ангарск": 30,
+                "Дзержинск": 29,
+                "Красногорск": 24,
+                "Зеленоград": 23,
+                "Химки": 21,
+                "Балашиха": 20,
+                "Королев": 20,
+                "Люберцы": 20,
+                "Братск": 19,
+                "Энгельс": 19,
+                "Альметьевск": 16,
+                "Березники": 11,
+                "Домодедово": 11,
+                "Нижнекамск": 9,
+                "Салават": 9,
+                "Жуковский": 8,
+                "Пушкино": 8,
+                "Реутов": 7,
+                "Новочебоксарск": 4,
+                "Димитровград": 2
+              },
+              "other_rows": 2069,
+              "address_markers_in_labels": 0
+            }
+          },
+          "activity": {
+            "usable_rows": 17858,
+            "distinct_cleaned_labels": 31,
+            "category_rows": {
+              "Архитектура": 10615,
+              "Проектирование": 17858,
+              "Интерьеры и дизайн": 0,
+              "Ландшафт и благоустройство": 0,
+              "Инженерия и коммуникации": 7510,
+              "Строительство и ремонт": 11649,
+              "Изыскания и экспертиза": 0,
+              "Градостроительство": 0,
+              "Поставки и торговля": 0,
+              "Производство": 0
+            },
+            "no_category_rows": 0,
+            "exact_specialty_rows": {},
+            "multi_fragment_rows": 4401
+          },
+          "address": {
+            "source_has_field": true,
+            "usable_rows": 17250,
+            "street_marker_rows": 4045,
+            "house_marker_rows": 0,
+            "six_digit_token_rows": 0,
+            "trailing_number_rows": 14234,
+            "no_digit_rows": 20,
+            "multiline_rows": 0,
+            "contact_like_rows": 0
+          },
+          "unnamed_nonempty_fields": {
+            "S": {
+              "usable_rows": 17858,
+              "distinct_values": 17858,
+              "lengths": {
+                "18": 9911,
+                "17": 6511,
+                "16": 1436
+              },
+              "apostrophe_followed_by_digits": 17858
+            },
+            "T": {
+              "usable_rows": 17858,
+              "distinct_values": 17858,
+              "lengths": {
+                "18": 9700,
+                "17": 6677,
+                "16": 1481
+              },
+              "apostrophe_followed_by_digits": 17858
+            },
+            "U": {
+              "usable_rows": 17858,
+              "distinct_values": 16,
+              "lengths": {
+                "1": 17850,
+                "2": 8
+              },
+              "apostrophe_followed_by_digits": 0
+            }
+          },
+          "hyperlink_audit": {
+            "links_in_data_cells": 0,
+            "outside_data_or_range": 0,
+            "internal_or_missing_target": 0,
+            "unparsed_target": 0,
+            "target_role_mismatch": 0,
+            "same_role_different_normalized_value": 0,
+            "same_role_target_only_parseable": 0,
+            "same_role_same_normalized_value": 0,
+            "by_column": {}
+          }
+        },
+        {
+          "sheet": "Лист2",
+          "state": "visible",
+          "declared_rows": 1,
+          "declared_columns": 1,
+          "nonempty_rows": 0,
+          "data_rows": 0,
+          "data_columns": 0,
+          "blank_rows_within_bounds": 1,
+          "blank_rows_after_last_value": null,
+          "header_row": null,
+          "nonempty_rows_before_header": 0,
+          "repeated_header_rows": 0,
+          "first_data_row": null,
+          "last_data_row": null,
+          "hidden_row_count": 0,
+          "hidden_column_ranges": [],
+          "hyperlink_count": 0,
+          "merged_range_count": 0,
+          "fields": [
+            {
+              "column": "A",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 0,
+              "usable_cells": 0,
+              "fill_pct": null,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            }
+          ]
+        },
+        {
+          "sheet": "Лист3",
+          "state": "visible",
+          "declared_rows": 1,
+          "declared_columns": 1,
+          "nonempty_rows": 0,
+          "data_rows": 0,
+          "data_columns": 0,
+          "blank_rows_within_bounds": 1,
+          "blank_rows_after_last_value": null,
+          "header_row": null,
+          "nonempty_rows_before_header": 0,
+          "repeated_header_rows": 0,
+          "first_data_row": null,
+          "last_data_row": null,
+          "hidden_row_count": 0,
+          "hidden_column_ranges": [],
+          "hyperlink_count": 0,
+          "merged_range_count": 0,
+          "fields": [
+            {
+              "column": "A",
+              "header": null,
+              "role": "unmapped",
+              "filled_cells": 0,
+              "blank_cells": 0,
+              "usable_cells": 0,
+              "fill_pct": null,
+              "excel_types": {},
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "design_1",
+      "file": "Дизайнеры Архитекторы.xlsx",
+      "size_bytes": 53195,
+      "sha256": "2cf65d19f23e8aec7c8976437edde31a472c5d3ff1a9cc55349bb22324db8f34",
+      "filesystem_mtime_utc": "2026-12-01T18:27:02.231308+00:00",
+      "excel_created": "2006-09-16T00:00:00",
+      "excel_modified": "2021-02-20T19:30:40",
+      "excel_epoch": "1899-12-30",
+      "has_creator_metadata": false,
+      "has_last_modified_by_metadata": false,
+      "worksheet_count": 1,
+      "data_rows": 250,
+      "sheets": [
+        {
+          "sheet": "Лист1",
+          "state": "visible",
+          "declared_rows": 253,
+          "declared_columns": 9,
+          "nonempty_rows": 251,
+          "data_rows": 250,
+          "data_columns": 9,
+          "blank_rows_within_bounds": 2,
+          "blank_rows_after_last_value": 2,
+          "header_row": 1,
+          "nonempty_rows_before_header": 0,
+          "repeated_header_rows": 0,
+          "first_data_row": 2,
+          "last_data_row": 251,
+          "hidden_row_count": 0,
+          "hidden_column_ranges": [],
+          "hyperlink_count": 719,
+          "merged_range_count": 1,
+          "fields": [
+            {
+              "column": "A",
+              "header": "Регион",
+              "role": "region",
+              "filled_cells": 250,
+              "blank_cells": 0,
+              "usable_cells": 250,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 250
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 1
+            },
+            {
+              "column": "B",
+              "header": "Город",
+              "role": "city",
+              "filled_cells": 250,
+              "blank_cells": 0,
+              "usable_cells": 250,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 250
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 16
+            },
+            {
+              "column": "C",
+              "header": "ФИО",
+              "role": "person_or_profile",
+              "filled_cells": 250,
+              "blank_cells": 0,
+              "usable_cells": 250,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 250
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 247
+            },
+            {
+              "column": "D",
+              "header": "Специальность",
+              "role": "activity",
+              "filled_cells": 250,
+              "blank_cells": 0,
+              "usable_cells": 250,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 250
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 9
+            },
+            {
+              "column": "E",
+              "header": "Телефон",
+              "role": "phone",
+              "filled_cells": 246,
+              "blank_cells": 4,
+              "usable_cells": 246,
+              "fill_pct": 98.4,
+              "excel_types": {
+                "number": 236,
+                "text": 10
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 244
+            },
+            {
+              "column": "F",
+              "header": "Email",
+              "role": "email",
+              "filled_cells": 232,
+              "blank_cells": 18,
+              "usable_cells": 232,
+              "fill_pct": 92.8,
+              "excel_types": {
+                "text": 232
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 229
+            },
+            {
+              "column": "G",
+              "header": "Сайт",
+              "role": "website",
+              "filled_cells": 231,
+              "blank_cells": 19,
+              "usable_cells": 231,
+              "fill_pct": 92.4,
+              "excel_types": {
+                "text": 231
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 231
+            },
+            {
+              "column": "H",
+              "header": "Соцсети",
+              "role": "social_url",
+              "filled_cells": 182,
+              "blank_cells": 68,
+              "usable_cells": 182,
+              "fill_pct": 72.8,
+              "excel_types": {
+                "text": 182
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 177
+            },
+            {
+              "column": "I",
+              "header": null,
+              "role": "social_url",
+              "filled_cells": 105,
+              "blank_cells": 145,
+              "usable_cells": 105,
+              "fill_pct": 42.0,
+              "excel_types": {
+                "text": 105
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 104
+            }
+          ],
+          "contacts": {
+            "phone": {
+              "filled_cells": 246,
+              "unusable_cells": 0,
+              "cells_with_valid": 244,
+              "cells_without_valid": 2,
+              "cells_with_invalid_fragment": 2,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 244,
+              "invalid_fragments": 2,
+              "numeric_cells": 236,
+              "extensions": 0,
+              "explicit_www": 0,
+              "shared_site_fragments": 0,
+              "rows_with_valid": 244,
+              "distinct_valid_values": 242,
+              "fragment_formats": {
+                "invalid_fragment": 2,
+                "prefix_7_compact": 242,
+                "prefix_7_formatted": 1,
+                "prefix_8_compact": 1
+              }
+            },
+            "email": {
+              "filled_cells": 232,
+              "unusable_cells": 0,
+              "cells_with_valid": 230,
+              "cells_without_valid": 2,
+              "cells_with_invalid_fragment": 3,
+              "cells_with_multiple_valid_values": 4,
+              "valid_fragments": 234,
+              "invalid_fragments": 3,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 0,
+              "shared_site_fragments": 0,
+              "rows_with_valid": 230,
+              "distinct_valid_values": 231,
+              "fragment_formats": {
+                "ascii_domain": 234
+              }
+            },
+            "website": {
+              "filled_cells": 231,
+              "unusable_cells": 0,
+              "cells_with_valid": 226,
+              "cells_without_valid": 5,
+              "cells_with_invalid_fragment": 5,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 226,
+              "invalid_fragments": 5,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 70,
+              "shared_site_fragments": 23,
+              "rows_with_valid": 226,
+              "distinct_valid_values": 200,
+              "fragment_formats": {
+                "http": 93,
+                "https": 131,
+                "invalid_fragment": 5,
+                "scheme_missing": 2
+              }
+            },
+            "social": {
+              "filled_cells": 287,
+              "unusable_cells": 0,
+              "cells_with_valid": 285,
+              "cells_without_valid": 2,
+              "cells_with_invalid_fragment": 2,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 285,
+              "invalid_fragments": 2,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 254,
+              "shared_site_fragments": 285,
+              "rows_with_valid": 194,
+              "distinct_valid_values": 3,
+              "fragment_formats": {
+                "http": 3,
+                "https": 281,
+                "invalid_fragment": 2,
+                "scheme_missing": 1
+              }
+            },
+            "per_column": {
+              "E": {
+                "filled_cells": 246,
+                "unusable_cells": 0,
+                "cells_with_valid": 244,
+                "cells_without_valid": 2,
+                "cells_with_invalid_fragment": 2,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 244,
+                "invalid_fragments": 2,
+                "numeric_cells": 236,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 0,
+                "rows_with_valid": 244,
+                "distinct_valid_values": 242,
+                "fragment_formats": {
+                  "invalid_fragment": 2,
+                  "prefix_7_compact": 242,
+                  "prefix_7_formatted": 1,
+                  "prefix_8_compact": 1
+                }
+              },
+              "F": {
+                "filled_cells": 232,
+                "unusable_cells": 0,
+                "cells_with_valid": 230,
+                "cells_without_valid": 2,
+                "cells_with_invalid_fragment": 3,
+                "cells_with_multiple_valid_values": 4,
+                "valid_fragments": 234,
+                "invalid_fragments": 3,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 0,
+                "rows_with_valid": 230,
+                "distinct_valid_values": 231,
+                "fragment_formats": {
+                  "ascii_domain": 234
+                }
+              },
+              "G": {
+                "filled_cells": 231,
+                "unusable_cells": 0,
+                "cells_with_valid": 226,
+                "cells_without_valid": 5,
+                "cells_with_invalid_fragment": 5,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 226,
+                "invalid_fragments": 5,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 70,
+                "shared_site_fragments": 23,
+                "rows_with_valid": 226,
+                "distinct_valid_values": 200,
+                "fragment_formats": {
+                  "http": 93,
+                  "https": 131,
+                  "invalid_fragment": 5,
+                  "scheme_missing": 2
+                }
+              },
+              "H": {
+                "filled_cells": 182,
+                "unusable_cells": 0,
+                "cells_with_valid": 180,
+                "cells_without_valid": 2,
+                "cells_with_invalid_fragment": 2,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 180,
+                "invalid_fragments": 2,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 167,
+                "shared_site_fragments": 180,
+                "rows_with_valid": 180,
+                "distinct_valid_values": 3,
+                "fragment_formats": {
+                  "http": 3,
+                  "https": 177,
+                  "invalid_fragment": 2
+                }
+              },
+              "I": {
+                "filled_cells": 105,
+                "unusable_cells": 0,
+                "cells_with_valid": 105,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 105,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 87,
+                "shared_site_fragments": 105,
+                "rows_with_valid": 105,
+                "distinct_valid_values": 3,
+                "fragment_formats": {
+                  "https": 104,
+                  "scheme_missing": 1
+                }
+              }
+            },
+            "coverage": {
+              "rows_with_phone": 244,
+              "rows_with_email": 230,
+              "rows_with_website": 226,
+              "rows_with_comparable_domain": 203,
+              "rows_with_phone_or_email": 249,
+              "rows_with_no_valid_phone_email_website": 0,
+              "rows_with_all_three_valid_channels": 210
+            }
+          },
+          "geo": {
+            "region": {
+              "usable_rows": 250,
+              "distinct_cleaned_labels": 1,
+              "rows_by_safe_label": {
+                "Центральный федеральный округ": 250
+              },
+              "other_rows": 0,
+              "address_markers_in_labels": 0
+            },
+            "city": {
+              "usable_rows": 250,
+              "distinct_cleaned_labels": 16,
+              "rows_by_safe_label": {
+                "Москва": 61,
+                "Воронеж": 17,
+                "Тула": 17,
+                "Белгород": 16,
+                "Владимир": 15,
+                "Ярославль": 15,
+                "Рязань": 14,
+                "Иваново": 13,
+                "Калуга": 12,
+                "Кострома": 12,
+                "Брянск": 11,
+                "Тамбов": 11,
+                "Тверь": 11,
+                "Смоленск": 10,
+                "Орел": 8,
+                "Курск": 7
+              },
+              "other_rows": 0,
+              "address_markers_in_labels": 0
+            }
+          },
+          "activity": {
+            "usable_rows": 250,
+            "distinct_cleaned_labels": 7,
+            "category_rows": {
+              "Архитектура": 71,
+              "Проектирование": 0,
+              "Интерьеры и дизайн": 215,
+              "Ландшафт и благоустройство": 1,
+              "Инженерия и коммуникации": 0,
+              "Строительство и ремонт": 0,
+              "Изыскания и экспертиза": 0,
+              "Градостроительство": 0,
+              "Поставки и торговля": 0,
+              "Производство": 0
+            },
+            "no_category_rows": 1,
+            "exact_specialty_rows": {
+              "Дизайнер": 177,
+              "Архитектор, дизайнер": 33,
+              "Архитектор": 24,
+              "Дизайнер, архитектор": 4,
+              "Ландшафтный дизайнер": 1
+            },
+            "multi_fragment_rows": 47
+          },
+          "address": {
+            "source_has_field": false,
+            "usable_rows": 0,
+            "street_marker_rows": 0,
+            "house_marker_rows": 0,
+            "six_digit_token_rows": 0,
+            "trailing_number_rows": 0,
+            "no_digit_rows": 0,
+            "multiline_rows": 0,
+            "contact_like_rows": 0
+          },
+          "unnamed_nonempty_fields": {},
+          "hyperlink_audit": {
+            "links_in_data_cells": 719,
+            "outside_data_or_range": 0,
+            "internal_or_missing_target": 0,
+            "unparsed_target": 10,
+            "target_role_mismatch": 2,
+            "same_role_different_normalized_value": 1,
+            "same_role_target_only_parseable": 1,
+            "same_role_same_normalized_value": 705,
+            "by_column": {
+              "E": {
+                "links": 14,
+                "phone_targets": 13,
+                "same_role_same_normalized_value": 13,
+                "web_targets": 1,
+                "unparsed_target": 1
+              },
+              "F": {
+                "links": 208,
+                "email_targets": 205,
+                "same_role_same_normalized_value": 202,
+                "web_targets": 2,
+                "target_role_mismatch": 2,
+                "unparsed_target": 3,
+                "phone_targets": 1,
+                "same_role_target_only_parseable": 1
+              },
+              "G": {
+                "links": 222,
+                "web_targets": 221,
+                "same_role_same_normalized_value": 216,
+                "unparsed_target": 6,
+                "email_targets": 1
+              },
+              "H": {
+                "links": 172,
+                "web_targets": 172,
+                "same_role_same_normalized_value": 172
+              },
+              "I": {
+                "links": 103,
+                "web_targets": 103,
+                "same_role_same_normalized_value": 102,
+                "same_role_different_normalized_value": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "design_2",
+      "file": "Дизайнеры архитекторы 2.xlsx",
+      "size_bytes": 94205,
+      "sha256": "13f4fc611e216e0ff9ed28dfa3bce88af481b546e75c79a627b5da9bde2fa08e",
+      "filesystem_mtime_utc": "2026-12-01T18:27:02.131363+00:00",
+      "excel_created": "2006-09-16T00:00:00",
+      "excel_modified": "2021-03-14T07:15:01",
+      "excel_epoch": "1899-12-30",
+      "has_creator_metadata": false,
+      "has_last_modified_by_metadata": false,
+      "worksheet_count": 1,
+      "data_rows": 204,
+      "sheets": [
+        {
+          "sheet": "Лист1",
+          "state": "visible",
+          "declared_rows": 2140,
+          "declared_columns": 10,
+          "nonempty_rows": 205,
+          "data_rows": 204,
+          "data_columns": 10,
+          "blank_rows_within_bounds": 1935,
+          "blank_rows_after_last_value": 1935,
+          "header_row": 1,
+          "nonempty_rows_before_header": 0,
+          "repeated_header_rows": 0,
+          "first_data_row": 2,
+          "last_data_row": 205,
+          "hidden_row_count": 0,
+          "hidden_column_ranges": [],
+          "hyperlink_count": 658,
+          "merged_range_count": 1,
+          "fields": [
+            {
+              "column": "A",
+              "header": "Регион",
+              "role": "region",
+              "filled_cells": 204,
+              "blank_cells": 0,
+              "usable_cells": 204,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 204
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 1
+            },
+            {
+              "column": "B",
+              "header": "Город",
+              "role": "city",
+              "filled_cells": 204,
+              "blank_cells": 0,
+              "usable_cells": 204,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 204
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 14
+            },
+            {
+              "column": "C",
+              "header": "ФИО",
+              "role": "person_or_profile",
+              "filled_cells": 204,
+              "blank_cells": 0,
+              "usable_cells": 204,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 204
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 201
+            },
+            {
+              "column": "D",
+              "header": "Специальность",
+              "role": "activity",
+              "filled_cells": 204,
+              "blank_cells": 0,
+              "usable_cells": 204,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "text": 204
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 6
+            },
+            {
+              "column": "E",
+              "header": "Телефон",
+              "role": "phone",
+              "filled_cells": 204,
+              "blank_cells": 0,
+              "usable_cells": 204,
+              "fill_pct": 100.0,
+              "excel_types": {
+                "number": 201,
+                "text": 3
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 198
+            },
+            {
+              "column": "F",
+              "header": "Email",
+              "role": "email",
+              "filled_cells": 197,
+              "blank_cells": 7,
+              "usable_cells": 197,
+              "fill_pct": 96.57,
+              "excel_types": {
+                "text": 197
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 192
+            },
+            {
+              "column": "G",
+              "header": "Сайт",
+              "role": "website",
+              "filled_cells": 201,
+              "blank_cells": 3,
+              "usable_cells": 201,
+              "fill_pct": 98.53,
+              "excel_types": {
+                "text": 201
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 197
+            },
+            {
+              "column": "H",
+              "header": "Соцсети",
+              "role": "social_url",
+              "filled_cells": 186,
+              "blank_cells": 18,
+              "usable_cells": 186,
+              "fill_pct": 91.18,
+              "excel_types": {
+                "text": 186
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 184
+            },
+            {
+              "column": "I",
+              "header": null,
+              "role": "social_url",
+              "filled_cells": 112,
+              "blank_cells": 92,
+              "usable_cells": 112,
+              "fill_pct": 54.9,
+              "excel_types": {
+                "text": 112
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 108
+            },
+            {
+              "column": "J",
+              "header": null,
+              "role": "social_url",
+              "filled_cells": 68,
+              "blank_cells": 136,
+              "usable_cells": 68,
+              "fill_pct": 33.33,
+              "excel_types": {
+                "text": 68
+              },
+              "placeholders": 0,
+              "formula_cells": 0,
+              "error_cells": 0,
+              "distinct_usable_values": 65
+            }
+          ],
+          "contacts": {
+            "phone": {
+              "filled_cells": 204,
+              "unusable_cells": 0,
+              "cells_with_valid": 204,
+              "cells_without_valid": 0,
+              "cells_with_invalid_fragment": 0,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 204,
+              "invalid_fragments": 0,
+              "numeric_cells": 201,
+              "extensions": 0,
+              "explicit_www": 0,
+              "shared_site_fragments": 0,
+              "rows_with_valid": 204,
+              "distinct_valid_values": 198,
+              "fragment_formats": {
+                "prefix_7_compact": 204
+              }
+            },
+            "email": {
+              "filled_cells": 197,
+              "unusable_cells": 0,
+              "cells_with_valid": 197,
+              "cells_without_valid": 0,
+              "cells_with_invalid_fragment": 0,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 197,
+              "invalid_fragments": 0,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 0,
+              "shared_site_fragments": 0,
+              "rows_with_valid": 197,
+              "distinct_valid_values": 192,
+              "fragment_formats": {
+                "ascii_domain": 197
+              }
+            },
+            "website": {
+              "filled_cells": 201,
+              "unusable_cells": 0,
+              "cells_with_valid": 199,
+              "cells_without_valid": 2,
+              "cells_with_invalid_fragment": 2,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 199,
+              "invalid_fragments": 2,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 51,
+              "shared_site_fragments": 25,
+              "rows_with_valid": 199,
+              "distinct_valid_values": 175,
+              "fragment_formats": {
+                "http": 84,
+                "https": 113,
+                "invalid_fragment": 2,
+                "scheme_missing": 2
+              }
+            },
+            "social": {
+              "filled_cells": 366,
+              "unusable_cells": 0,
+              "cells_with_valid": 366,
+              "cells_without_valid": 0,
+              "cells_with_invalid_fragment": 0,
+              "cells_with_multiple_valid_values": 0,
+              "valid_fragments": 366,
+              "invalid_fragments": 0,
+              "numeric_cells": 0,
+              "extensions": 0,
+              "explicit_www": 248,
+              "shared_site_fragments": 365,
+              "rows_with_valid": 199,
+              "distinct_valid_values": 5,
+              "fragment_formats": {
+                "http": 3,
+                "https": 362,
+                "scheme_missing": 1
+              }
+            },
+            "per_column": {
+              "E": {
+                "filled_cells": 204,
+                "unusable_cells": 0,
+                "cells_with_valid": 204,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 204,
+                "invalid_fragments": 0,
+                "numeric_cells": 201,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 0,
+                "rows_with_valid": 204,
+                "distinct_valid_values": 198,
+                "fragment_formats": {
+                  "prefix_7_compact": 204
+                }
+              },
+              "F": {
+                "filled_cells": 197,
+                "unusable_cells": 0,
+                "cells_with_valid": 197,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 197,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 0,
+                "shared_site_fragments": 0,
+                "rows_with_valid": 197,
+                "distinct_valid_values": 192,
+                "fragment_formats": {
+                  "ascii_domain": 197
+                }
+              },
+              "G": {
+                "filled_cells": 201,
+                "unusable_cells": 0,
+                "cells_with_valid": 199,
+                "cells_without_valid": 2,
+                "cells_with_invalid_fragment": 2,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 199,
+                "invalid_fragments": 2,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 51,
+                "shared_site_fragments": 25,
+                "rows_with_valid": 199,
+                "distinct_valid_values": 175,
+                "fragment_formats": {
+                  "http": 84,
+                  "https": 113,
+                  "invalid_fragment": 2,
+                  "scheme_missing": 2
+                }
+              },
+              "H": {
+                "filled_cells": 186,
+                "unusable_cells": 0,
+                "cells_with_valid": 186,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 186,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 167,
+                "shared_site_fragments": 186,
+                "rows_with_valid": 186,
+                "distinct_valid_values": 3,
+                "fragment_formats": {
+                  "http": 2,
+                  "https": 183,
+                  "scheme_missing": 1
+                }
+              },
+              "I": {
+                "filled_cells": 112,
+                "unusable_cells": 0,
+                "cells_with_valid": 112,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 112,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 13,
+                "shared_site_fragments": 111,
+                "rows_with_valid": 112,
+                "distinct_valid_values": 5,
+                "fragment_formats": {
+                  "http": 1,
+                  "https": 111
+                }
+              },
+              "J": {
+                "filled_cells": 68,
+                "unusable_cells": 0,
+                "cells_with_valid": 68,
+                "cells_without_valid": 0,
+                "cells_with_invalid_fragment": 0,
+                "cells_with_multiple_valid_values": 0,
+                "valid_fragments": 68,
+                "invalid_fragments": 0,
+                "numeric_cells": 0,
+                "extensions": 0,
+                "explicit_www": 68,
+                "shared_site_fragments": 68,
+                "rows_with_valid": 68,
+                "distinct_valid_values": 2,
+                "fragment_formats": {
+                  "https": 68
+                }
+              }
+            },
+            "coverage": {
+              "rows_with_phone": 204,
+              "rows_with_email": 197,
+              "rows_with_website": 199,
+              "rows_with_comparable_domain": 174,
+              "rows_with_phone_or_email": 204,
+              "rows_with_no_valid_phone_email_website": 0,
+              "rows_with_all_three_valid_channels": 192
+            }
+          },
+          "geo": {
+            "region": {
+              "usable_rows": 204,
+              "distinct_cleaned_labels": 1,
+              "rows_by_safe_label": {
+                "Приволжский федеральный округ": 204
+              },
+              "other_rows": 0,
+              "address_markers_in_labels": 0
+            },
+            "city": {
+              "usable_rows": 204,
+              "distinct_cleaned_labels": 14,
+              "rows_by_safe_label": {
+                "Ижевск": 20,
+                "Казань": 20,
+                "Нижний Новгород": 20,
+                "Ульяновск": 18,
+                "Пермь": 15,
+                "Киров": 14,
+                "Самара": 13,
+                "Саратов": 12,
+                "Оренбург": 10,
+                "Пенза": 10,
+                "Уфа": 10
+              },
+              "other_rows": 42,
+              "address_markers_in_labels": 0
+            }
+          },
+          "activity": {
+            "usable_rows": 204,
+            "distinct_cleaned_labels": 5,
+            "category_rows": {
+              "Архитектура": 40,
+              "Проектирование": 0,
+              "Интерьеры и дизайн": 179,
+              "Ландшафт и благоустройство": 17,
+              "Инженерия и коммуникации": 0,
+              "Строительство и ремонт": 0,
+              "Изыскания и экспертиза": 0,
+              "Градостроительство": 0,
+              "Поставки и торговля": 0,
+              "Производство": 0
+            },
+            "no_category_rows": 11,
+            "exact_specialty_rows": {
+              "Дизайнер": 136,
+              "Дизайнер, архитектор": 26,
+              "Архитектор": 14
+            },
+            "multi_fragment_rows": 26
+          },
+          "address": {
+            "source_has_field": false,
+            "usable_rows": 0,
+            "street_marker_rows": 0,
+            "house_marker_rows": 0,
+            "six_digit_token_rows": 0,
+            "trailing_number_rows": 0,
+            "no_digit_rows": 0,
+            "multiline_rows": 0,
+            "contact_like_rows": 0
+          },
+          "unnamed_nonempty_fields": {},
+          "hyperlink_audit": {
+            "links_in_data_cells": 658,
+            "outside_data_or_range": 0,
+            "internal_or_missing_target": 0,
+            "unparsed_target": 97,
+            "target_role_mismatch": 2,
+            "same_role_different_normalized_value": 1,
+            "same_role_target_only_parseable": 0,
+            "same_role_same_normalized_value": 558,
+            "by_column": {
+              "F": {
+                "links": 157,
+                "email_targets": 154,
+                "same_role_same_normalized_value": 153,
+                "web_targets": 3,
+                "unparsed_target": 2,
+                "target_role_mismatch": 2
+              },
+              "G": {
+                "links": 166,
+                "web_targets": 136,
+                "same_role_same_normalized_value": 134,
+                "same_role_different_normalized_value": 1,
+                "unparsed_target": 31,
+                "email_targets": 30
+              },
+              "H": {
+                "links": 158,
+                "web_targets": 132,
+                "same_role_same_normalized_value": 132,
+                "email_targets": 26,
+                "unparsed_target": 26
+              },
+              "I": {
+                "links": 110,
+                "web_targets": 88,
+                "same_role_same_normalized_value": 88,
+                "email_targets": 22,
+                "unparsed_target": 22
+              },
+              "J": {
+                "links": 67,
+                "web_targets": 51,
+                "same_role_same_normalized_value": 51,
+                "email_targets": 16,
+                "unparsed_target": 16
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "matches": {
+    "raw_exact": {
+      "overall": {
+        "distinct_keys": 18309,
+        "rows_with_key": 18312,
+        "repeated_key_groups": 3,
+        "distinct_rows_in_repeated_groups": 6,
+        "excess_occurrences_by_key": 3,
+        "pair_hits_by_key": 3,
+        "max_group_rows": 2
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 17858,
+          "rows_with_key": 17858,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 1
+        },
+        "design_1": {
+          "distinct_keys": 250,
+          "rows_with_key": 250,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 1
+        },
+        "design_2": {
+          "distinct_keys": 201,
+          "rows_with_key": 204,
+          "repeated_key_groups": 3,
+          "distinct_rows_in_repeated_groups": 6,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 3,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_2|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        }
+      }
+    },
+    "raw_exact_with_hyperlinks": {
+      "overall": {
+        "distinct_keys": 18309,
+        "rows_with_key": 18312,
+        "repeated_key_groups": 3,
+        "distinct_rows_in_repeated_groups": 6,
+        "excess_occurrences_by_key": 3,
+        "pair_hits_by_key": 3,
+        "max_group_rows": 2
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 17858,
+          "rows_with_key": 17858,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 1
+        },
+        "design_1": {
+          "distinct_keys": 250,
+          "rows_with_key": 250,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 1
+        },
+        "design_2": {
+          "distinct_keys": 201,
+          "rows_with_key": 204,
+          "repeated_key_groups": 3,
+          "distinct_rows_in_repeated_groups": 6,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 3,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_2|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        }
+      }
+    },
+    "operational_exact": {
+      "overall": {
+        "distinct_keys": 18309,
+        "rows_with_key": 18312,
+        "repeated_key_groups": 3,
+        "distinct_rows_in_repeated_groups": 6,
+        "excess_occurrences_by_key": 3,
+        "pair_hits_by_key": 3,
+        "max_group_rows": 2
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 17858,
+          "rows_with_key": 17858,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 1
+        },
+        "design_1": {
+          "distinct_keys": 250,
+          "rows_with_key": 250,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 1
+        },
+        "design_2": {
+          "distinct_keys": 201,
+          "rows_with_key": 204,
+          "repeated_key_groups": 3,
+          "distinct_rows_in_repeated_groups": 6,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 3,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_2|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        }
+      }
+    },
+    "display_label": {
+      "overall": {
+        "distinct_keys": 17534,
+        "rows_with_key": 18312,
+        "repeated_key_groups": 519,
+        "distinct_rows_in_repeated_groups": 1297,
+        "excess_occurrences_by_key": 778,
+        "pair_hits_by_key": 1567,
+        "max_group_rows": 19
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 17087,
+          "rows_with_key": 17858,
+          "repeated_key_groups": 514,
+          "distinct_rows_in_repeated_groups": 1285,
+          "excess_occurrences_by_key": 771,
+          "pair_hits_by_key": 1557,
+          "max_group_rows": 19
+        },
+        "design_1": {
+          "distinct_keys": 247,
+          "rows_with_key": 250,
+          "repeated_key_groups": 1,
+          "distinct_rows_in_repeated_groups": 4,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 6,
+          "max_group_rows": 4
+        },
+        "design_2": {
+          "distinct_keys": 201,
+          "rows_with_key": 204,
+          "repeated_key_groups": 3,
+          "distinct_rows_in_repeated_groups": 6,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 3,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 1,
+          "pair_hits_by_key": 1,
+          "distinct_row_pairs": 1,
+          "distinct_left_rows": 1,
+          "distinct_right_rows": 1
+        },
+        "design_2|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        }
+      }
+    },
+    "organization_name": {
+      "overall": {
+        "distinct_keys": 17087,
+        "rows_with_key": 17858,
+        "repeated_key_groups": 514,
+        "distinct_rows_in_repeated_groups": 1285,
+        "excess_occurrences_by_key": 771,
+        "pair_hits_by_key": 1557,
+        "max_group_rows": 19
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 17087,
+          "rows_with_key": 17858,
+          "repeated_key_groups": 514,
+          "distinct_rows_in_repeated_groups": 1285,
+          "excess_occurrences_by_key": 771,
+          "pair_hits_by_key": 1557,
+          "max_group_rows": 19
+        },
+        "design_1": {
+          "distinct_keys": 0,
+          "rows_with_key": 0,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 0
+        },
+        "design_2": {
+          "distinct_keys": 0,
+          "rows_with_key": 0,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 0
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_2|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        }
+      }
+    },
+    "organization_name_core": {
+      "overall": {
+        "distinct_keys": 17087,
+        "rows_with_key": 17858,
+        "repeated_key_groups": 514,
+        "distinct_rows_in_repeated_groups": 1285,
+        "excess_occurrences_by_key": 771,
+        "pair_hits_by_key": 1557,
+        "max_group_rows": 19
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 17087,
+          "rows_with_key": 17858,
+          "repeated_key_groups": 514,
+          "distinct_rows_in_repeated_groups": 1285,
+          "excess_occurrences_by_key": 771,
+          "pair_hits_by_key": 1557,
+          "max_group_rows": 19
+        },
+        "design_1": {
+          "distinct_keys": 0,
+          "rows_with_key": 0,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 0
+        },
+        "design_2": {
+          "distinct_keys": 0,
+          "rows_with_key": 0,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 0
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_2|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        }
+      }
+    },
+    "person_or_profile_label": {
+      "overall": {
+        "distinct_keys": 448,
+        "rows_with_key": 454,
+        "repeated_key_groups": 4,
+        "distinct_rows_in_repeated_groups": 10,
+        "excess_occurrences_by_key": 6,
+        "pair_hits_by_key": 9,
+        "max_group_rows": 4
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 0,
+          "rows_with_key": 0,
+          "repeated_key_groups": 0,
+          "distinct_rows_in_repeated_groups": 0,
+          "excess_occurrences_by_key": 0,
+          "pair_hits_by_key": 0,
+          "max_group_rows": 0
+        },
+        "design_1": {
+          "distinct_keys": 247,
+          "rows_with_key": 250,
+          "repeated_key_groups": 1,
+          "distinct_rows_in_repeated_groups": 4,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 6,
+          "max_group_rows": 4
+        },
+        "design_2": {
+          "distinct_keys": 201,
+          "rows_with_key": 204,
+          "repeated_key_groups": 3,
+          "distinct_rows_in_repeated_groups": 6,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 3,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_2|project": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        }
+      }
+    },
+    "phone": {
+      "overall": {
+        "distinct_keys": 28638,
+        "rows_with_key": 18172,
+        "repeated_key_groups": 638,
+        "distinct_rows_in_repeated_groups": 1143,
+        "excess_occurrences_by_key": 761,
+        "pair_hits_by_key": 1173,
+        "max_group_rows": 19
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 28245,
+          "rows_with_key": 17724,
+          "repeated_key_groups": 587,
+          "distinct_rows_in_repeated_groups": 1037,
+          "excess_occurrences_by_key": 706,
+          "pair_hits_by_key": 1114,
+          "max_group_rows": 19
+        },
+        "design_1": {
+          "distinct_keys": 242,
+          "rows_with_key": 244,
+          "repeated_key_groups": 2,
+          "distinct_rows_in_repeated_groups": 4,
+          "excess_occurrences_by_key": 2,
+          "pair_hits_by_key": 2,
+          "max_group_rows": 2
+        },
+        "design_2": {
+          "distinct_keys": 198,
+          "rows_with_key": 204,
+          "repeated_key_groups": 6,
+          "distinct_rows_in_repeated_groups": 12,
+          "excess_occurrences_by_key": 6,
+          "pair_hits_by_key": 6,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 26,
+          "pair_hits_by_key": 28,
+          "distinct_row_pairs": 28,
+          "distinct_left_rows": 27,
+          "distinct_right_rows": 27
+        },
+        "design_2|project": {
+          "shared_keys": 21,
+          "pair_hits_by_key": 23,
+          "distinct_row_pairs": 23,
+          "distinct_left_rows": 23,
+          "distinct_right_rows": 21
+        }
+      }
+    },
+    "email": {
+      "overall": {
+        "distinct_keys": 20363,
+        "rows_with_key": 13635,
+        "repeated_key_groups": 1121,
+        "distinct_rows_in_repeated_groups": 1434,
+        "excess_occurrences_by_key": 2316,
+        "pair_hits_by_key": 8623,
+        "max_group_rows": 47
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 19991,
+          "rows_with_key": 13208,
+          "repeated_key_groups": 1068,
+          "distinct_rows_in_repeated_groups": 1322,
+          "excess_occurrences_by_key": 2257,
+          "pair_hits_by_key": 8558,
+          "max_group_rows": 47
+        },
+        "design_1": {
+          "distinct_keys": 231,
+          "rows_with_key": 230,
+          "repeated_key_groups": 3,
+          "distinct_rows_in_repeated_groups": 6,
+          "excess_occurrences_by_key": 3,
+          "pair_hits_by_key": 3,
+          "max_group_rows": 2
+        },
+        "design_2": {
+          "distinct_keys": 192,
+          "rows_with_key": 197,
+          "repeated_key_groups": 5,
+          "distinct_rows_in_repeated_groups": 10,
+          "excess_occurrences_by_key": 5,
+          "pair_hits_by_key": 5,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 28,
+          "pair_hits_by_key": 32,
+          "distinct_row_pairs": 32,
+          "distinct_left_rows": 29,
+          "distinct_right_rows": 31
+        },
+        "design_2|project": {
+          "shared_keys": 23,
+          "pair_hits_by_key": 25,
+          "distinct_row_pairs": 25,
+          "distinct_left_rows": 25,
+          "distinct_right_rows": 23
+        }
+      }
+    },
+    "website_domain_all": {
+      "overall": {
+        "distinct_keys": 11697,
+        "rows_with_key": 12062,
+        "repeated_key_groups": 537,
+        "distinct_rows_in_repeated_groups": 1508,
+        "excess_occurrences_by_key": 1017,
+        "pair_hits_by_key": 4295,
+        "max_group_rows": 36
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 11395,
+          "rows_with_key": 11637,
+          "repeated_key_groups": 469,
+          "distinct_rows_in_repeated_groups": 1317,
+          "excess_occurrences_by_key": 894,
+          "pair_hits_by_key": 3336,
+          "max_group_rows": 33
+        },
+        "design_1": {
+          "distinct_keys": 200,
+          "rows_with_key": 226,
+          "repeated_key_groups": 11,
+          "distinct_rows_in_repeated_groups": 37,
+          "excess_occurrences_by_key": 26,
+          "pair_hits_by_key": 90,
+          "max_group_rows": 12
+        },
+        "design_2": {
+          "distinct_keys": 175,
+          "rows_with_key": 199,
+          "repeated_key_groups": 10,
+          "distinct_rows_in_repeated_groups": 34,
+          "excess_occurrences_by_key": 24,
+          "pair_hits_by_key": 80,
+          "max_group_rows": 11
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 4,
+          "pair_hits_by_key": 167,
+          "distinct_row_pairs": 167,
+          "distinct_left_rows": 23,
+          "distinct_right_rows": 22
+        },
+        "design_1|project": {
+          "shared_keys": 38,
+          "pair_hits_by_key": 256,
+          "distinct_row_pairs": 256,
+          "distinct_left_rows": 58,
+          "distinct_right_rows": 87
+        },
+        "design_2|project": {
+          "shared_keys": 35,
+          "pair_hits_by_key": 366,
+          "distinct_row_pairs": 366,
+          "distinct_left_rows": 55,
+          "distinct_right_rows": 119
+        }
+      }
+    },
+    "website_domain": {
+      "overall": {
+        "distinct_keys": 11682,
+        "rows_with_key": 11911,
+        "repeated_key_groups": 527,
+        "distinct_rows_in_repeated_groups": 1357,
+        "excess_occurrences_by_key": 871,
+        "pair_hits_by_key": 2283,
+        "max_group_rows": 19
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 11383,
+          "rows_with_key": 11534,
+          "repeated_key_groups": 461,
+          "distinct_rows_in_repeated_groups": 1213,
+          "excess_occurrences_by_key": 793,
+          "pair_hits_by_key": 2171,
+          "max_group_rows": 19
+        },
+        "design_1": {
+          "distinct_keys": 194,
+          "rows_with_key": 203,
+          "repeated_key_groups": 7,
+          "distinct_rows_in_repeated_groups": 16,
+          "excess_occurrences_by_key": 9,
+          "pair_hits_by_key": 12,
+          "max_group_rows": 4
+        },
+        "design_2": {
+          "distinct_keys": 168,
+          "rows_with_key": 174,
+          "repeated_key_groups": 6,
+          "distinct_rows_in_repeated_groups": 12,
+          "excess_occurrences_by_key": 6,
+          "pair_hits_by_key": 6,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 1,
+          "pair_hits_by_key": 8,
+          "distinct_row_pairs": 8,
+          "distinct_left_rows": 4,
+          "distinct_right_rows": 2
+        },
+        "design_1|project": {
+          "shared_keys": 34,
+          "pair_hits_by_key": 45,
+          "distinct_row_pairs": 45,
+          "distinct_left_rows": 37,
+          "distinct_right_rows": 39
+        },
+        "design_2|project": {
+          "shared_keys": 29,
+          "pair_hits_by_key": 41,
+          "distinct_row_pairs": 41,
+          "distinct_left_rows": 31,
+          "distinct_right_rows": 38
+        }
+      }
+    },
+    "website_host": {
+      "overall": {
+        "distinct_keys": 11916,
+        "rows_with_key": 11911,
+        "repeated_key_groups": 475,
+        "distinct_rows_in_repeated_groups": 1127,
+        "excess_occurrences_by_key": 693,
+        "pair_hits_by_key": 1452,
+        "max_group_rows": 19
+      },
+      "by_source": {
+        "project": {
+          "distinct_keys": 11606,
+          "rows_with_key": 11534,
+          "repeated_key_groups": 411,
+          "distinct_rows_in_repeated_groups": 996,
+          "excess_occurrences_by_key": 626,
+          "pair_hits_by_key": 1382,
+          "max_group_rows": 19
+        },
+        "design_1": {
+          "distinct_keys": 197,
+          "rows_with_key": 203,
+          "repeated_key_groups": 6,
+          "distinct_rows_in_repeated_groups": 12,
+          "excess_occurrences_by_key": 6,
+          "pair_hits_by_key": 6,
+          "max_group_rows": 2
+        },
+        "design_2": {
+          "distinct_keys": 170,
+          "rows_with_key": 174,
+          "repeated_key_groups": 4,
+          "distinct_rows_in_repeated_groups": 8,
+          "excess_occurrences_by_key": 4,
+          "pair_hits_by_key": 4,
+          "max_group_rows": 2
+        }
+      },
+      "cross_source": {
+        "design_1|design_2": {
+          "shared_keys": 0,
+          "pair_hits_by_key": 0,
+          "distinct_row_pairs": 0,
+          "distinct_left_rows": 0,
+          "distinct_right_rows": 0
+        },
+        "design_1|project": {
+          "shared_keys": 32,
+          "pair_hits_by_key": 34,
+          "distinct_row_pairs": 34,
+          "distinct_left_rows": 32,
+          "distinct_right_rows": 34
+        },
+        "design_2|project": {
+          "shared_keys": 25,
+          "pair_hits_by_key": 26,
+          "distinct_row_pairs": 26,
+          "distinct_left_rows": 26,
+          "distinct_right_rows": 25
+        }
+      }
+    }
+  },
+  "cross_source_combined": {
+    "design_1|design_2": {
+      "any_contact": {
+        "distinct_row_pairs": 8,
+        "distinct_left_rows": 4,
+        "distinct_right_rows": 2
+      },
+      "at_least_two_contact_channels": {
+        "distinct_row_pairs": 0,
+        "distinct_left_rows": 0,
+        "distinct_right_rows": 0
+      },
+      "phone_and_email": {
+        "distinct_row_pairs": 0,
+        "distinct_left_rows": 0,
+        "distinct_right_rows": 0
+      },
+      "same_display_label_and_contact": {
+        "distinct_row_pairs": 0,
+        "distinct_left_rows": 0,
+        "distinct_right_rows": 0
+      },
+      "any_contact_or_same_display_label": {
+        "distinct_row_pairs": 8,
+        "distinct_left_rows": 4,
+        "distinct_right_rows": 2
+      }
+    },
+    "design_1|project": {
+      "any_contact": {
+        "distinct_row_pairs": 51,
+        "distinct_left_rows": 42,
+        "distinct_right_rows": 43
+      },
+      "at_least_two_contact_channels": {
+        "distinct_row_pairs": 33,
+        "distinct_left_rows": 30,
+        "distinct_right_rows": 33
+      },
+      "phone_and_email": {
+        "distinct_row_pairs": 22,
+        "distinct_left_rows": 21,
+        "distinct_right_rows": 22
+      },
+      "same_display_label_and_contact": {
+        "distinct_row_pairs": 0,
+        "distinct_left_rows": 0,
+        "distinct_right_rows": 0
+      },
+      "any_contact_or_same_display_label": {
+        "distinct_row_pairs": 52,
+        "distinct_left_rows": 43,
+        "distinct_right_rows": 44
+      }
+    },
+    "design_2|project": {
+      "any_contact": {
+        "distinct_row_pairs": 46,
+        "distinct_left_rows": 35,
+        "distinct_right_rows": 42
+      },
+      "at_least_two_contact_channels": {
+        "distinct_row_pairs": 27,
+        "distinct_left_rows": 27,
+        "distinct_right_rows": 25
+      },
+      "phone_and_email": {
+        "distinct_row_pairs": 19,
+        "distinct_left_rows": 19,
+        "distinct_right_rows": 17
+      },
+      "same_display_label_and_contact": {
+        "distinct_row_pairs": 0,
+        "distinct_left_rows": 0,
+        "distinct_right_rows": 0
+      },
+      "any_contact_or_same_display_label": {
+        "distinct_row_pairs": 46,
+        "distinct_left_rows": 35,
+        "distinct_right_rows": 42
+      }
+    }
+  },
+  "branch_indicators": {
+    "organization_rows_with_explicit_branch_marker": 95,
+    "organization_name": {
+      "different_city_groups": 496,
+      "distinct_rows": 1241,
+      "groups_with_shared_contact_across_cities": 152,
+      "rows_sharing_contact_across_cities": 390
+    },
+    "organization_name_core": {
+      "different_city_groups": 496,
+      "distinct_rows": 1241,
+      "groups_with_shared_contact_across_cities": 152,
+      "rows_sharing_contact_across_cities": 390
+    }
+  }
+}
