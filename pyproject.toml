@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archiradar-web-parser"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "beautifulsoup4==4.15.0",
+    "crawl4ai==0.9.6",
+    "filelock==4.3.2",
+    "httpx==0.29.0",
+    "playwright==1.65.3",
+    "psutil==7.2.2",
+    "openpyxl==3.1.5",
+    "protego==0.6.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+
+[tool.setuptools.packages.find]
+include = ["ai_web_parser*"]
