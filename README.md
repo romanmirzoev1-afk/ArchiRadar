@@ -41,5 +41,6 @@ ArchiRadar — проект B2B-сервиса интеллектуальног�
 | [PROJECT_STATUS.md](PROJECT_STATUS.md) | Версии AI_Web_Parser и AI_Profile_Extractor, результаты тестов и пилота |
 | [AI_Web_Parser](docs/AI_WEB_PARSER.md) | Установка на Windows, запуск локального сбора и результаты пилота |
 | [AI_Profile_Extractor](docs/AI_PROFILE_EXTRACTOR.md) | Локальный запуск, архитектура и контракт JSON |
+| [Исследование глубины обхода](docs/DEEP_CRAWL_RESEARCH.md) | Эксперимент A/B/C, сетевые ограничения, методика сравнения и локальные артефакты |
 | [Журнал решений](docs/DECISIONS.md) | Решения и их основания |
 | [Статус ArchiRadar](docs/PROJECT_STATUS.md) | История и состояние проекта в целом |
