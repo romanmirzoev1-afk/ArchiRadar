@@ -19,6 +19,10 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest==9.2.0"]
+verifier = ["jsonschema==4.26.0"]
 
 [tool.setuptools.packages.find]
-include = ["ai_web_parser*"]
+include = ["ai_web_parser*", "bureau_verifier*"]
+
+[tool.setuptools.package-data]
+bureau_verifier = ["verification.schema.json"]
