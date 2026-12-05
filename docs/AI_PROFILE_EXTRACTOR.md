@@ -56,3 +56,5 @@ $env:PLAYWRIGHT_BROWSERS_PATH = (Join-Path (Get-Location) '.venv/browsers')
 ## Исследовательский эксперимент
 
 Сравнение с анализом в чате Codex проведено отдельно от версии 0.1. [Методика и результаты](AI_PROFILE_EXTRACTOR_CODEX_EXPERIMENT.md) · [Универсальный промпт](AI_PROFILE_EXTRACTOR_ANALYSIS_PROMPT.md)
+
+Следующий эксперимент охватывает новые двадцать бюро из сохранённого пилота режима B и объединяет результаты по тридцати организациям. [Методика, сравнение и границы проверки](AI_PROFILE_EXTRACTOR_CODEX_PILOT_20.md)
