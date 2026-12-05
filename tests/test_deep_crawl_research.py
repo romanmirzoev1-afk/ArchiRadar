@@ -6,12 +6,15 @@ import pytest
 
 from scripts import deep_crawl_research as study
 from scripts.deep_crawl_metrics import report_site
+from scripts.verify_bureau_sites import brand
+from bs4 import BeautifulSoup
 
 
 @pytest.fixture(autouse=True)
 def fast_clock(monkeypatch):
     elapsed = [0]
     monkeypatch.setattr(study, "time", lambda: 100 + elapsed[0])
+    monkeypatch.setattr(study, "monotonic", lambda: 100 + elapsed[0])
     monkeypatch.setattr(study, "sleep", lambda seconds: elapsed.__setitem__(0, elapsed[0] + seconds))
     monkeypatch.setenv("LITELLM_LOCAL_MODEL_COST_MAP", "True")
     monkeypatch.setenv("CRAWL4_AI_BASE_DIRECTORY", str(study.Path.cwd()))
@@ -115,6 +118,74 @@ def test_source_ceiling_applies_across_modes(tmp_path):
         with pytest.raises(study.BudgetReached):
             network.send(endpoint, "navigation")
         assert len(calls) == 7
+
+
+def test_long_source_pause_defers_without_leaking_request(tmp_path, fast_clock):
+    seen = []
+
+    def handle(request):
+        seen.append(request.url.path)
+        return httpx.Response(200, text="User-agent: *\nCrawl-delay: 80")
+
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        state = {"requests": []}
+        network = study.Network(tmp_path / "ledger.json", state, "B", ["example.org"],
+                                {}, client, verify=lambda _: True)
+        with pytest.raises(study.Deferred, match="Обязательная пауза"):
+            network.page("https://example.org/")
+        assert seen == ["/robots.txt"] and fast_clock[0] == 0
+        assert state["known_delay"] == 80
+        fast_clock[0] = 80
+        restarted = study.Network(tmp_path / "ledger.json", state, "B", ["example.org"],
+                                  {}, client, verify=lambda _: True)
+        assert restarted.page("https://example.org/")[1] == 200
+        assert seen == ["/robots.txt", "/"]
+
+
+def test_resume_after_host_sleep_restores_frontier(tmp_path, fast_clock, monkeypatch):
+    endpoint = "https://example.org/"
+    seen = []
+
+    def handle(request):
+        seen.append(request.url.path)
+        if request.url.path == "/robots.txt":
+            return httpx.Response(404)
+        return httpx.Response(200, text='<h1>Title</h1><a href="/about">About</a>',
+                              headers={"content-type": "text/html"})
+
+    prior_sleep = study.sleep
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        state = {"requests": []}
+        network = study.Network(tmp_path / "ledger.json", state, "B", ["example.org"],
+                                {}, client, verify=lambda _: True)
+        end = [0]
+        monkeypatch.setattr(study, "monotonic", lambda: end[0])
+
+        def jump(seconds):
+            prior_sleep(seconds + 25_620)
+            end[0] += seconds + 25_620
+
+        monkeypatch.setattr(study, "sleep", jump)
+        first = study.crawl(network, "B", endpoint, tmp_path)
+        assert first["deferred"] and seen == ["/robots.txt"]
+        assert first["wait_events"][0]["observed"] > 25_000
+        assert state["progress"]["B"]["queue"][0][0] == endpoint
+        def resume_sleep(seconds):
+            prior_sleep(seconds)
+            end[0] += seconds
+
+        monkeypatch.setattr(study, "sleep", resume_sleep)
+        restarted = study.Network(tmp_path / "ledger.json", state, "B", ["example.org"],
+                                  {}, client, verify=lambda _: True)
+        result = study.crawl(restarted, "B", endpoint, tmp_path)
+        assert not result["deferred"] and result["navigation"] == 2
+        assert seen == ["/robots.txt", "/robots.txt", "/", "/about"]
+
+
+def test_brand_matches_company_signal_without_generic_words():
+    doc = BeautifulSoup('<title>Студия Дизайна Acme</title>', "html.parser")
+    assert brand({"company": "Архитектурное бюро ACME"}, doc)[0] == "acme"
+    assert brand({"company": "Архитектурное бюро Bell"}, doc)[0] == ""
 
 
 def test_private_destination_never_reaches_transport(tmp_path):
@@ -233,3 +304,20 @@ def test_metrics_deduplicate_and_filter_historical_and_award_claims(tmp_path):
     summary, _ = report_site(result, tmp_path)
     assert summary["projects"] == 2
     assert summary["materials"] == summary["built"] == summary["procurement"] == 1
+
+
+@pytest.mark.parametrize("heading", ["Смотрите похожие проекты", "Другие проекты"])
+def test_neighbour_materials_are_not_assigned_to_current_project(tmp_path, heading):
+    markdown = (
+        "# Текущий проект\nВ проекте прихожую отделали натуральным камнем и уложили шпон.\n"
+        "[Мягкий мрамор на фасадах соседнего проекта](/portfolio/other)\n"
+        f"## {heading}\nИспользовали дерево для пола в другом проекте.\n"
+    )
+    (tmp_path / "project.md").write_text(markdown, encoding="utf-8")
+    page = dict(url="https://example.org/portfolio/current", project_candidate=True, depth=1,
+                title="Текущий проект", link_label="", fingerprint="current", clean="project.md",
+                raw_chars=len(markdown), sections={})
+    result = dict(host="example.org", mode="B", pages=[page], attempts=[], navigation=1, auxiliary=1)
+    _, evidence = report_site(result, tmp_path)
+    facts = [row[-1] for row in evidence if row[0] == "materials"]
+    assert len(facts) == 1 and "камнем" in facts[0] and "мрамор" not in facts[0]

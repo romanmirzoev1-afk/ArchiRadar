@@ -10,6 +10,8 @@ import re
 import socket
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from queue import Empty, Queue
+from threading import Thread
 from time import monotonic, sleep, time
 from urllib.parse import urljoin, urlsplit
 
@@ -27,6 +29,9 @@ MODES = {"A": (5, 2), "B": (20, 2), "C": (20, 3)}
 AUX_LIMIT = 100
 TOTAL_NAVIGATIONS = 45
 STOP_STATUS = {401, 403, 429}
+SITE_SECONDS = 300
+MAX_WAIT_SECONDS = 60
+ROBOTS_CACHE_SECONDS = 3600
 
 
 class BudgetReached(Exception):
@@ -41,12 +46,30 @@ class RobotsDenied(Exception):
     pass
 
 
+class Deferred(Exception):
+    """Запрос отложен, очередь и использованный бюджет сохраняются."""
+
+
 def load(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def public_destination(host):
-    records = socket.getaddrinfo(host, None, type=socket.SOCK_STREAM)
+    result = Queue(maxsize=1)
+
+    def resolve():
+        try:
+            result.put(socket.getaddrinfo(host, None, type=socket.SOCK_STREAM))
+        except OSError:
+            result.put([])
+
+    Thread(target=resolve, daemon=True).start()
+    try:
+        records = result.get(timeout=5)
+    except Empty as exc:
+        raise OSError("Истекло время проверки DNS") from exc
+    if not records:
+        raise OSError("Не удалось проверить публичный DNS")
     return bool(records) and all(ipaddress.ip_address(row[4][0]).is_global for row in records)
 
 
@@ -56,8 +79,29 @@ class Network:
         self.hosts, self.policy, self.client, self.verify = set(hosts), policy, client, verify
         self.rules = {}
         self.waited = 0.0
+        self.interrupted_wait = 0.0
         self.fetch_time = 0.0
         self.delay = max(3, policy.get("min_navigation_interval_seconds", 3))
+        seconds = min(SITE_SECONDS, policy.get("site_seconds", SITE_SECONDS))
+        self.started_wall = time()
+        self.started_mono = monotonic()
+        self.deadline_seconds = seconds
+        self.wait_events = []
+        self.last_monotonic = None
+
+    def remaining(self):
+        return self.deadline_seconds - max(time() - self.started_wall, monotonic() - self.started_mono)
+
+    def check_time(self):
+        if self.remaining() <= 0:
+            raise Deferred("Истёк предел времени обработки")
+
+    def cooldown(self):
+        delay = max(self.delay, self.state.get("known_delay", 0))
+        wall = self.state.get("last_request_epoch", 0) + delay - time()
+        if self.last_monotonic is None:
+            return wall
+        return max(wall, self.last_monotonic + delay - monotonic())
 
     def persist(self):
         write_json(self.path, self.state)
@@ -81,6 +125,7 @@ class Network:
     def send(self, url, kind):
         if self.state.get("blocked"):
             raise AccessStopped(self.state["blocked"])
+        self.check_time()
         self.check_host(url)
         events = self.state["requests"]
         rows = [event for event in events if event["mode"] == self.mode]
@@ -94,20 +139,33 @@ class Network:
             raise BudgetReached("Исчерпан бюджет вспомогательных запросов")
         if len(rows) >= 120:
             raise BudgetReached("Исчерпан общий бюджет HTTP-запросов режима")
-        remaining = self.state.get("last_request_epoch", 0) + max(
-            self.delay, self.state.get("known_delay", 0)
-        ) - time()
+        remaining = self.cooldown()
         if remaining > 0:
+            if remaining > min(MAX_WAIT_SECONDS, self.remaining()):
+                self.wait_events.append({"planned": remaining, "observed": 0, "status": "deferred"})
+                raise Deferred("Обязательная пауза выходит за предел ожидания или времени обработки")
             started = monotonic()
             sleep(remaining)
-            self.waited += monotonic() - started
+            observed = monotonic() - started
+            if observed > remaining + 2:
+                self.waited += remaining
+                self.interrupted_wait += observed - remaining
+                self.wait_events.append({"planned": remaining, "observed": observed, "status": "interrupted"})
+                raise Deferred("Обнаружен длительный перерыв во время ожидания")
+            self.waited += observed
+            if self.cooldown() > 0:
+                raise Deferred("После ожидания обязательный интервал ещё не истёк")
+        self.check_time()
         event = {"mode": self.mode, "kind": kind, "url": url, "at": now()}
         events.append(event)
         self.state["last_request_epoch"] = time()
+        self.last_monotonic = monotonic()
         self.persist()
         started = monotonic()
         try:
-            with self.client.stream("GET", url) as response:
+            self.check_time()
+            with self.client.stream("GET", url, timeout=min(15, self.remaining())) as response:
+                self.check_time()
                 status = response.status_code
                 event["status"] = status
                 if status in STOP_STATUS or (status >= 400 and response.headers.get("retry-after")):
@@ -122,6 +180,7 @@ class Network:
                 data = bytearray()
                 maximum = 512_000 if kind == "robots" else 4_000_000
                 for chunk in response.iter_bytes():
+                    self.check_time()
                     if len(data) + len(chunk) > maximum:
                         event["ignored"] = "ответ превышает предел"
                         if kind == "robots":
@@ -136,6 +195,10 @@ class Network:
     def robot_rules(self, url):
         p = urlsplit(url)
         origin = f"{p.scheme}://{p.netloc}"
+        cache = self.state.setdefault("robots_cache", {})
+        saved = cache.get(origin)
+        if origin not in self.rules and saved and 0 <= time() - saved["time"] <= ROBOTS_CACHE_SECONDS:
+            self.rules[origin] = Protego.parse(saved["text"]) if saved["text"] is not None else None
         if origin not in self.rules:
             candidate = origin + "/robots.txt"
             for _ in range(6):
@@ -145,6 +208,8 @@ class Network:
                     self.stop("Не удалось получить правила robots.txt")
                 if status in (404, 410):
                     self.rules[origin] = None
+                    cache[origin] = {"time": time(), "text": None}
+                    self.persist()
                     break
                 if location:
                     candidate = canonical_url(urljoin(candidate, location))
@@ -158,6 +223,7 @@ class Network:
                 self.delay = max(self.delay, rules.crawl_delay(BOT) or 0,
                                  rate.seconds / rate.requests if rate and rate.requests else 0)
                 self.state["known_delay"] = max(self.delay, self.state.get("known_delay", 0))
+                cache[origin] = {"time": time(), "text": text}
                 self.persist()
                 self.rules[origin] = rules
                 break
@@ -167,6 +233,7 @@ class Network:
 
     def page(self, url):
         for _ in range(6):
+            self.check_time()
             self.check_host(url)
             rules = self.robot_rules(url)
             if rules and not rules.can_fetch(url, BOT):
@@ -184,13 +251,30 @@ def crawl(network, mode, start, output):
 
     generator = DefaultMarkdownGenerator()
     _, max_depth = MODES[mode]
-    pages, attempts, links_seen = [], [], {start}
-    queue = [(start, 0, "", False)]
+    saved = network.state.get("progress", {}).get(mode, {})
+    pages, attempts = saved.get("pages", []), saved.get("attempts", [])
+    links_seen = set(saved.get("links_seen", [start]))
+    queue = saved.get("queue", [(start, 0, "", False)])
     started = monotonic()
+    deferred = None
+
+    def checkpoint(pending):
+        network.state.setdefault("progress", {})[mode] = dict(
+            pages=pages, attempts=attempts, links_seen=sorted(links_seen), queue=pending,
+            seconds=saved.get("seconds", 0) + monotonic() - started,
+            fetch_seconds=saved.get("fetch_seconds", 0) + network.fetch_time,
+            wait_seconds=saved.get("wait_seconds", 0) + network.waited,
+            interrupted_wait_seconds=saved.get("interrupted_wait_seconds", 0) + network.interrupted_wait,
+            wait_events=saved.get("wait_events", []) + network.wait_events,
+        )
+        network.persist()
+
     while queue:
         # Учитываем кандидатов в карточки в общей очереди, глубина остаётся жёсткой.
         queue.sort(key=lambda row: (not row[3], row[1]))
-        url, depth, label, candidate = queue.pop(0)
+        current = queue.pop(0)
+        url, depth, label, candidate = current
+        checkpoint([current, *queue])
         attempt = {"url": url, "depth": depth}
         attempts.append(attempt)
         try:
@@ -235,16 +319,28 @@ def crawl(network, mode, start, output):
                             and not ASSET.search(p.path) and not SKIP.search(p.path)):
                         links_seen.add(target)
                         queue.append((target, depth + 1, caption, project is not None))
+        except Deferred as exc:
+            deferred = str(exc)
+            attempt["status"] = deferred
+            checkpoint([current, *queue])
+            break
         except (AccessStopped, BudgetReached) as exc:
             attempt["status"] = str(exc)
             break
         except (RobotsDenied, httpx.HTTPError, ValueError) as exc:
             attempt["status"] = str(exc) if isinstance(exc, RobotsDenied) else type(exc).__name__
+        finally:
+            if deferred is None:
+                checkpoint(queue)
     elapsed = monotonic() - started
     counts = [event for event in network.state["requests"] if event["mode"] == mode]
-    return dict(pages=pages, attempts=attempts, seconds=elapsed, fetch_seconds=network.fetch_time,
+    return dict(pages=pages, attempts=attempts, seconds=saved.get("seconds", 0) + elapsed,
+                fetch_seconds=saved.get("fetch_seconds", 0) + network.fetch_time,
                 conversion_seconds=sum(a.get("conversion_seconds", 0) for a in attempts),
-                wait_seconds=network.waited, navigation=sum(e["kind"] == "navigation" for e in counts),
+                wait_seconds=saved.get("wait_seconds", 0) + network.waited,
+                interrupted_wait_seconds=saved.get("interrupted_wait_seconds", 0) + network.interrupted_wait,
+                wait_events=saved.get("wait_events", []) + network.wait_events, deferred=deferred,
+                navigation=sum(e["kind"] == "navigation" for e in counts),
                 auxiliary=sum(e["kind"] != "navigation" for e in counts), blocked=network.state.get("blocked"))
 
 
@@ -261,7 +357,10 @@ def run_site(job, runner=crawl, verify=public_destination):
 def _run_site(start, host, root, state_path, policy, modes, runner, verify, retry_timeout):
     config = {"url": start, "policy": policy, "limits": {k: list(v) for k, v in MODES.items()},
               "max_aux": AUX_LIMIT, "max_total": TOTAL_NAVIGATIONS}
-    state = load(state_path) if state_path.exists() else {"config": config, "requests": [], "completed": {}}
+    state = load(state_path) if state_path.exists() else {
+        "config": config, "requests": [], "completed": {},
+        "last_request_epoch": policy.get("last_request_epoch") or 0
+    }
     if state["config"] != config:
         raise ValueError("Настройки возобновления изменились")
     for mode in modes:
@@ -311,6 +410,9 @@ def _run_site(start, host, root, state_path, policy, modes, runner, verify, retr
                 )
         result.update(host=host, mode=mode, start=start, at=now())
         write_json(target, result)
+        if result.get("deferred"):
+            return host
+        state.get("progress", {}).pop(mode, None)
         state["completed"][mode] = hashlib.sha256(target.read_bytes()).hexdigest()
         write_json(state_path, state)
     return host
@@ -335,13 +437,18 @@ def main():
     parser.add_argument("--skip")
     parser.add_argument("--retry-timeout", action="store_true",
                         help="Разрешить один повтор начального ReadTimeout в пределах оставшегося бюджета")
-    parser.add_argument("--modes", default="ABC", choices=("A", "AB", "ABC"))
+    parser.add_argument("--modes", default="ABC", choices=("A", "AB", "ABC", "B"))
     ns = parser.parse_args()
     with ns.input.open(encoding="utf-8-sig") as file:
         urls = [canonical_url(row["Адрес сайта"]) for row in csv.DictReader(file)]
     policies = {canonical_url(row["url"]): row for row in load(ns.checks)}
-    if len(urls) != 10 or len({urlsplit(url).hostname for url in urls}) != 10 or not set(urls) <= policies.keys():
-        parser.error("Нужны десять подтверждённых уникальных сайтов и правила для каждого")
+    expected = 20 if ns.modes == "B" else 10
+    if len(urls) != expected or len({urlsplit(url).hostname for url in urls}) != expected or not set(urls) <= policies.keys():
+        parser.error(f"Нужно {expected} подтверждённых уникальных сайтов и правила для каждого")
+    if ns.modes == "B" and any(policies[url].get("verification") != "Подтверждён"
+                            or not policies[url].get("pilot_eligible", True)
+                            or urlsplit(url).hostname not in policies[url].get("hosts", []) for url in urls):
+        parser.error("В режиме B все записи требуют положительного решения о принадлежности и допуске")
     os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
     os.environ.setdefault("CRAWL4AI_NO_CLOUD_NOTICE", "1")
     os.environ.setdefault("CRAWL4_AI_BASE_DIRECTORY", str(ns.output.resolve()))

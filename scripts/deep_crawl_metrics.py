@@ -44,6 +44,9 @@ PROCUREMENT_ROLE = re.compile(
 EMAIL = re.compile(r"[\w.+-]+@[a-z\d][a-z\d.-]+\.[a-z]{2,}", re.I | re.ASCII)
 PHONE = re.compile(r"(?<!\d)(?:\+7|8)[ ()\d.-]{9,18}\d(?!\d)")
 LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+PROJECT_ASIDE = re.compile(r"^(?:смотрите\s+)?(?:похожие|другие|следующие|рекомендуемые)\s+проекты\b|"
+                           r"^(?:related|other|similar|more)\s+(?:projects?|works?)\b|"
+                           r"^(?:готовы обсудить|контакты|обратная связь)\b", re.I)
 
 
 def normalize(text):
@@ -53,6 +56,19 @@ def normalize(text):
 def visible_lines(markdown):
     return [" ".join(LINK.sub(r"\1", line).strip(" #*>-|\t").split())
             for line in markdown.splitlines() if not line.lstrip().startswith("![")]
+
+
+def project_prose(markdown):
+    """Извлекает строки карточки, оставляя ссылки на соседей вне основания."""
+    for line in markdown.splitlines():
+        if line.startswith("#") and PROJECT_ASIDE.search(line.lstrip("# ").strip()):
+            break
+        if not line.strip() or line.lstrip().startswith(("![", "[![", "[ ![")):
+            continue
+        stripped = LINK.sub("", line).strip(" #*>-|\t")
+        # Уцелевшая разметка вложенных ссылок не является предметным текстом.
+        if stripped and not any(mark in stripped for mark in ("![", "](", "https://", "http://")):
+            yield " ".join(stripped.split())
 
 
 def project_title(page, markdown):
@@ -126,7 +142,8 @@ def report_site(result, directory, request_log=()):
             evidence.append(("contact", "", url, depth, "Опубликован телефон или адрес электронной почты"))
             contacts.update(page_contacts)
         if title:
-            description = next((line for line in lines if len(line) >= 100 and
+            scope = [line for line in project_prose(markdown) if line_frequency.get(line, 1) == 1]
+            description = next((line for line in scope if len(line) >= 100 and
                                 len(normalize(line).split()) >= 12 and not EMAIL.search(line)), "")
             if description:
                 counts["descriptions"] += 1
@@ -134,7 +151,8 @@ def report_site(result, directory, request_log=()):
         for field, regex in PATTERNS.items():
             if field in {"materials", "built", "location"} and not title:
                 continue
-            line = next((line for line in lines if fact_matches(field, line, regex, title)), "")
+            sources = scope if title and field in {"materials", "built", "location", "procurement"} else lines
+            line = next((line for line in sources if fact_matches(field, line, regex, title)), "")
             if line:
                 category = "procurement_service" if field == "procurement" and not title else field
                 if category in {"pricing", "procurement_service"}:
