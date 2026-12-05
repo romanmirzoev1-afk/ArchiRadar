@@ -88,6 +88,9 @@ class Network:
         self.deadline_seconds = seconds
         self.wait_events = []
         self.last_monotonic = None
+        self.loader = "html"
+        self.navigation_cap = MODES[mode][0]
+        self.last_media = ""
 
     def remaining(self):
         return self.deadline_seconds - max(time() - self.started_wall, monotonic() - self.started_mono)
@@ -131,12 +134,18 @@ class Network:
         rows = [event for event in events if event["mode"] == self.mode]
         navigations = sum(row["kind"] == "navigation" for row in rows)
         total_nav = sum(row["kind"] == "navigation" for row in events)
-        limit = min(MODES[self.mode][0], self.policy.get("max_navigations_per_mode", 20))
+        limit = min(MODES[self.mode][0], self.navigation_cap, self.policy.get("max_navigations_per_mode", 20))
         total_limit = min(TOTAL_NAVIGATIONS, self.policy.get("max_navigations_total", 45))
         if kind == "navigation" and (navigations >= limit or total_nav >= total_limit):
             raise BudgetReached("Исчерпан бюджет навигаций")
+        if kind == "navigation" and self.loader == "chromium" and sum(
+            row.get("loader") == "chromium" and row["kind"] == "navigation" for row in rows
+        ) >= 3:
+            raise BudgetReached("Исчерпан резерв Chromium")
         if kind != "navigation" and len(rows) - navigations >= AUX_LIMIT:
             raise BudgetReached("Исчерпан бюджет вспомогательных запросов")
+        if kind in {"script", "data"} and sum(row["kind"] in {"script", "data"} for row in rows) >= 12:
+            raise BudgetReached("Исчерпан бюджет ресурсов Chromium")
         if len(rows) >= 120:
             raise BudgetReached("Исчерпан общий бюджет HTTP-запросов режима")
         remaining = self.cooldown()
@@ -156,7 +165,7 @@ class Network:
             if self.cooldown() > 0:
                 raise Deferred("После ожидания обязательный интервал ещё не истёк")
         self.check_time()
-        event = {"mode": self.mode, "kind": kind, "url": url, "at": now()}
+        event = {"mode": self.mode, "kind": kind, "url": url, "at": now(), "loader": self.loader}
         events.append(event)
         self.state["last_request_epoch"] = time()
         self.last_monotonic = monotonic()
@@ -174,11 +183,16 @@ class Network:
                 if location or status != 200:
                     return status, location, ""
                 media = response.headers.get("content-type", "").casefold()
+                self.last_media = media.partition(";")[0].strip()
                 if kind == "navigation" and not any(x in media for x in ("text/html", "application/xhtml+xml")):
                     event["ignored"] = "не HTML"
                     return status, None, ""
+                if ((kind == "script" and not any(x in media for x in ("javascript", "ecmascript"))) or
+                        (kind == "data" and "json" not in media)):
+                    event["ignored"] = "тип ресурса не разрешён"
+                    return status, None, ""
                 data = bytearray()
-                maximum = 512_000 if kind == "robots" else 4_000_000
+                maximum = 512_000 if kind in {"robots", "script", "data"} else 4_000_000
                 for chunk in response.iter_bytes():
                     self.check_time()
                     if len(data) + len(chunk) > maximum:
@@ -286,7 +300,7 @@ def crawl(network, mode, start, output):
                 continue
             soup, sections, links = analyse(html, final, label)
             titles = [x.get_text(" ", strip=True) for x in soup.select("title,h1")]
-            if any(BLOCKED.fullmatch(title) or re.fullmatch(
+            if soup.select_one("#challenge-form") or any(BLOCKED.fullmatch(title) or re.fullmatch(
                     r"checking your browser|verify you are human|подтвердите, что вы человек", title, re.I
             ) for title in titles):
                 network.stop("Экран проверки доступа")
@@ -324,7 +338,11 @@ def crawl(network, mode, start, output):
             attempt["status"] = deferred
             checkpoint([current, *queue])
             break
-        except (AccessStopped, BudgetReached) as exc:
+        except BudgetReached as exc:
+            attempt["status"] = str(exc)
+            queue.insert(0, current)
+            break
+        except AccessStopped as exc:
             attempt["status"] = str(exc)
             break
         except (RobotsDenied, httpx.HTTPError, ValueError) as exc:
