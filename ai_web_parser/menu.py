@@ -81,12 +81,33 @@ def site_args():
             return [flag, value]
 
 
+def contract_args():
+    print("\nКонтракты ЕИС по 44-ФЗ. Пустое поле оставляет значение по умолчанию.")
+    args = ["contracts"]
+    for flag, prompt in (
+        ("--query", "Ключевые слова"),
+        ("--from", "Дата заключения с (ГГГГ-ММ-ДД)"),
+        ("--to", "Дата заключения по (ГГГГ-ММ-ДД)"),
+        ("--region", "Код региона заказчика из формы ЕИС"),
+        ("--min-price", "Минимальная цена, руб."),
+        ("--max-price", "Максимальная цена, руб."),
+        ("--stage", "Статус ЕИС (Исполнение / Исполнение завершено / Исполнение прекращено / Аннулировано)"),
+        ("--number", "Номер контракта"),
+        ("--limit", "Сколько контрактов показать (по умолчанию 20)"),
+    ):
+        value = input(f"{prompt}: ").strip()
+        if value:
+            args.extend([flag, value])
+    return args
+
+
 def select_args():
     while True:
         mode = choose("ArchiRadar — меню парсера", (
             ("Открытые закупки ПЗК в Москве и МО", pzk_args),
             ("Итоги закупок по освещению", tender_args),
             ("Сбор с сайтов компаний", site_args),
+            ("Заключённые контракты ЕИС (44-ФЗ)", contract_args),
         ), exit_label="Выход")
         if mode is None:
             return None
