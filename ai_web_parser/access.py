@@ -5,7 +5,7 @@ import ipaddress
 import re
 import socket
 from time import monotonic
-from urllib.parse import quote, unquote_plus, urlsplit, urlunsplit
+from urllib.parse import quote, unquote_plus, urljoin, urlsplit, urlunsplit
 
 import httpx
 from protego import Protego
@@ -61,6 +61,27 @@ class Access:
 
     async def close(self):
         await self.client.aclose()
+
+    async def read_public(self, url, *, limit, redirect=None, read_form=None):
+        """Прочитать ограниченный ответ. Маршрут перенаправления проверяет вызывающий."""
+        method = "POST" if read_form is not None else "GET"
+        headers = {"X-Requested-With": "XMLHttpRequest"} if read_form is not None else None
+        for _ in range(3):
+            await self.check(url)
+            await self.wait()
+            async with self.client.stream(method, url, data=read_form, headers=headers) as response:
+                if response.is_redirect and response.headers.get("location") and redirect and method == "GET":
+                    url = redirect(urljoin(url, response.headers["location"]))
+                    continue
+                if response.status_code != 200:
+                    raise AccessDenied(f"HTTP {response.status_code}")
+                data = bytearray()
+                async for chunk in response.aiter_bytes():
+                    if len(data) + len(chunk) > limit:
+                        raise ValueError("Ответ превышает лимит размера")
+                    data.extend(chunk)
+                return bytes(data), url
+        raise AccessDenied("Слишком много перенаправлений")
 
     async def check_host(self, url):
         host = urlsplit(url).hostname

@@ -6,6 +6,7 @@ import csv
 import json
 import logging
 import os
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -48,7 +49,12 @@ async def run(sites, output, checks, tag, delay):
     write_json(path, data)
 
 
-def main():
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["tenders"]:
+        from .rad import main as tender_main
+
+        raise SystemExit(tender_main(argv[1:]))
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--url")
@@ -61,7 +67,7 @@ def main():
     parser.add_argument("--skip", metavar="ДОМЕН")
     parser.add_argument("--tag", default="последний запуск")
     parser.add_argument("--delay", type=float, default=3)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     try:
         sites = read_sites(args.report or args.csv) if args.report or args.csv else [Site(args.url)]
         if args.report:
