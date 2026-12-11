@@ -155,9 +155,9 @@ async def collect(urls, terms, use_ocr):
 def main(argv):
     parser = argparse.ArgumentParser(
         prog="python -m ai_web_parser tenders",
-        description="Поиск лотов РАД и проверка открытых итоговых протоколов.",
+        description="Поиск лотов РАД и Фабриканта и проверка открытых итоговых протоколов.",
     )
-    parser.add_argument("--source", choices=("rad",), default="rad")
+    parser.add_argument("--source", choices=("rad", "fabrikant"), default="rad")
     parser.add_argument("--search-html", action="append", type=Path, default=[], metavar="HTML")
     parser.add_argument("--lot-url", action="append", default=[], metavar="URL")
     parser.add_argument("--query", action="append", metavar="СЛОВО")
@@ -165,6 +165,10 @@ def main(argv):
     parser.add_argument("--no-ocr", action="store_true", help="Читать только текстовый слой PDF")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args(argv)
+    if args.source == "fabrikant":
+        from .fabrikant import run
+
+        return run(args, parser)
     args.output = args.output or Path("data/processed/tender_intelligence/rad.json")
     if not args.search_html and not args.lot_url:
         parser.error("Укажите сохранённую выдачу (--search-html) или публичную карточку (--lot-url)")

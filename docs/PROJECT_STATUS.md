@@ -28,3 +28,7 @@
 ## Добавить разбор итоговых протоколов рад
 
 Команда tenders принимает сохранённую выдачу или публичную карточку РАД и проверяет итоговые протоколы. [OpenSpec](../openspec/changes/add-tender-parser-mode/proposal.md)
+
+## Добавить итоги закупок фабриканта
+
+Режим tenders поддерживает публичные карточки и итоговые PDF Фабриканта. [OpenSpec](../openspec/changes/add-fabrikant-tender-source/proposal.md)
