@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 from .access import Access
 from .core import write_json
 from .pzk_documents import FORMATS, document_matches, excerpt
+from .pzk_registers import eis_search, register_card, register_file, rts_search
 from .pzk_sources import (FETCH_ERRORS, HTML_LIMIT, MSK, REGION, SAMOLET_FEED, SOURCES, Attachment,
                           fab_attachments, fab_card, fab_document_url, fab_search,
                           samolet_card, samolet_file, samolet_search)
@@ -20,6 +21,7 @@ DOC_LIMIT = 8
 PRIORITY = re.compile(r"ведомост|спецификац|тех\.?\s*задан|(?<![а-яa-z])(?:тз|вор)(?![а-яa-z])|смет", re.I)
 CONTACT = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zа-я]{2,}|(?<!\d)(?:\+7|8)[ -]?\(?\d{3}\)?(?:[ -]?\d){7}(?!\d)", re.I)
 PLACE_UNKNOWN = {"", "не указано", "не определено", "по заявкам", "—", "-"}
+REGISTERS = {"eis", "rts"}
 OTHER_REGION = re.compile(r"\b(?:область|обл\.|край|республика|санкт[ -]петербург)\b", re.I)
 
 
@@ -50,6 +52,8 @@ async def read_attachment(access, source, lot, document, ocr):
         def validate(url):
             if source == "samolet":
                 return samolet_file(url)
+            if source in REGISTERS:
+                return register_file(url, source)
             return fab_document_url(url, lot.docs_url.rsplit("/", 1)[-1])
 
         url = validate(document.url)
@@ -71,10 +75,16 @@ def local_attachments(root, source, lot):
 
 async def check_lot(access, source, lot, now, ocr, cache, documents_dir=None):
     region = places_state(lot.places)
+    if source in REGISTERS and region == "outside" and any(not OTHER_REGION.search(place) for place in lot.places):
+        region = "unknown"
     row = {"url": lot.url, "number": lot.number, "lot_number": lot.lot_number, "title": lot.title,
            "organizer": lot.organizer, "status": lot.status,
            "deadline_msk": lot.deadline.isoformat() if lot.deadline else None, "places": lot.places,
            "evidence": [], "unverified_evidence": [], "documents": [], "issues": list(lot.issues)}
+    if source in REGISTERS:
+        row.update(official_url=lot.official_url, registry_number=lot.registry_number,
+                   platform=lot.platform, verified_via=urlsplit(lot.url).hostname,
+                   document_key=lot.document_key)
     if lot.deadline and lot.deadline <= now:
         return {**row, "result": "expired"}
     if region == "outside":
@@ -138,16 +148,26 @@ async def check_lot(access, source, lot, now, ocr, cache, documents_dir=None):
 
 
 async def collect_source(source, pages, limit, ocr, now, access, documents_dir=None, registry_cache=None):
-    finder = fab_search if source == "fabrikant" else samolet_search
-    candidates, search = await finder(access, pages)
+    if source == "eis":
+        candidates, search = await eis_search(access, pages, registry_cache, direct=True)
+    elif source == "rts":
+        candidates, search = await rts_search(access, pages, registry_cache)
+    else:
+        finder = fab_search if source == "fabrikant" else samolet_search
+        candidates, search = await finder(access, pages)
     rows = []
     cache = {}
     seen = set()
     for candidate in candidates[:limit]:
         url = f"{SAMOLET_FEED}{candidate}/" if source == "samolet" else candidate
         try:
-            data, _ = await access.read_public(url, limit=HTML_LIMIT)
-            lots = fab_card(data, url) if source == "fabrikant" else samolet_card(data, candidate)
+            if source in REGISTERS:
+                if url not in registry_cache:
+                    registry_cache[url], _ = await access.read_public(url, limit=HTML_LIMIT)
+                lots = register_card(registry_cache[url], url, source, now)
+            else:
+                data, _ = await access.read_public(url, limit=HTML_LIMIT)
+                lots = fab_card(data, url) if source == "fabrikant" else samolet_card(data, candidate)
             if not lots:
                 rows.append({"url": url, "result": "not_open_or_unavailable"})
             for lot in lots:
@@ -196,6 +216,7 @@ async def collect(sources, pages, limit, ocr, documents_dir=None):
     start = datetime.now(MSK)
 
     async def read(group):
+        # У ЕИС и РТС есть общие зеркала. Один клиент сохраняет общий лимит частоты.
         access = Access(set().union(*(SOURCES[source] for source in group)))
         registry_cache = {}
         try:
@@ -204,7 +225,9 @@ async def collect(sources, pages, limit, ocr, documents_dir=None):
         finally:
             await access.close()
 
-    groups = [(source,) for source in sources]
+    groups = [(source,) for source in sources if source not in REGISTERS]
+    if registers := tuple(source for source in sources if source in REGISTERS):
+        groups.append(registers)
     reports = [report for group in await asyncio.gather(*(read(group) for group in groups)) for report in group]
     checked = datetime.now(MSK)
     return {"checked_at": checked.isoformat(), "region": "Москва и Московская область",
