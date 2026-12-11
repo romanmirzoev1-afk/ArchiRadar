@@ -40,3 +40,7 @@
 ## Добавить еис и ртс в поиск пзк
 
 В режиме pzk доступны ЕИС и РТС с учётом происхождения извещений, доступности приложений и повторных публикаций. [OpenSpec](../openspec/changes/add-eis-rts-pzk-sources/proposal.md)
+
+## Добавить меню запуска парсера
+
+Терминальное меню и start-parser.cmd запускают штатные обработчики выбранного режима. [OpenSpec](../openspec/changes/add-parser-launch-menu/proposal.md)
