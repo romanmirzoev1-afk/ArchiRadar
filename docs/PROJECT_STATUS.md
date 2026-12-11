@@ -32,3 +32,7 @@
 ## Добавить итоги закупок фабриканта
 
 Режим tenders поддерживает публичные карточки и итоговые PDF Фабриканта. [OpenSpec](../openspec/changes/add-fabrikant-tender-source/proposal.md)
+
+## Добавить поиск открытых закупок пзк
+
+Режим pzk проверяет сроки, регион и основания по карточкам и доступным вложениям S.Tender и Фабриканта. [OpenSpec](../openspec/changes/add-open-pzk-tender-search/proposal.md)
