@@ -22,7 +22,10 @@ FETCH_ERRORS = (AccessDenied, httpx.HTTPError, ValueError, OSError)
 SAMOLET = "https://partner.samolet.ru"
 SAMOLET_FEED = SAMOLET + "/api/tender/tenders/"
 SOURCES = {"fabrikant": {fabrikant.HOST, "fabrikant.ru", "storage.fabrikant.ru"},
-           "samolet": {"partner.samolet.ru"}}
+           "samolet": {"partner.samolet.ru"},
+           "eis": {"zakupki.gov.ru", "www.zakupki.gov.ru", "tendik.ru", "tenderdata.net"},
+           "rts": {"zakupki.gov.ru", "www.zakupki.gov.ru", "tendik.ru", "tenderdata.net",
+                   "223.rts-tender.ru", "market-lk.rts-tender.ru", "corp.rts-tender.ru"}}
 QUERY = ("ПЗК", "плита закрытия кабеля", "плита защиты кабеля", "кабель",
          "электроснабжение", "электроматериалы")
 ELECTRICAL = re.compile(r"кабел|электроснаб|электромонтаж|электроматериал|электрическ\w*\s+сет|\bпзк\b", re.I)
