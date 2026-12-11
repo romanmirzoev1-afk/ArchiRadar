@@ -51,6 +51,10 @@ async def run(sites, output, checks, tag, delay):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["pzk"]:
+        from .pzk import main as pzk_main
+
+        raise SystemExit(pzk_main(argv[1:]))
     if argv[:1] == ["tenders"]:
         from .rad import main as tender_main
 
