@@ -51,6 +51,16 @@ async def run(sites, output, checks, tag, delay):
 
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
+    if argv == ["--menu"] or (not argv and sys.stdin is not None and sys.stdin.isatty()):
+        from .menu import select_args
+
+        try:
+            argv = select_args()
+        except (EOFError, KeyboardInterrupt):
+            print("\nЗапуск отменён.")
+            return
+        if argv is None:
+            return
     if argv[:1] == ["pzk"]:
         from .pzk import main as pzk_main
 
@@ -59,7 +69,10 @@ def main(argv=None):
         from .rad import main as tender_main
 
         raise SystemExit(tender_main(argv[1:]))
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Для меню запустите в терминале без аргументов или укажите --menu.",
+    )
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--url")
     source.add_argument("--csv", type=Path)
