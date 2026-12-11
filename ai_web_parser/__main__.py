@@ -61,6 +61,10 @@ def main(argv=None):
             return
         if argv is None:
             return
+    if argv[:1] == ["contracts"]:
+        from .contracts import main as contracts_main
+
+        raise SystemExit(contracts_main(argv[1:]))
     if argv[:1] == ["pzk"]:
         from .pzk import main as pzk_main
 
